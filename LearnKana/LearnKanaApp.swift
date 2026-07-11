@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct seedappApp: App {
+struct LearnKanaApp: App {
     @AppStorage("hasSeenOnboarding") var hasSeenOnboarding: Bool = false
     
     var body: some Scene {

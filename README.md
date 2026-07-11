@@ -17,4 +17,4 @@ Learn Kana is an iOS handwriting practice app for hiragana and katakana.
 
 ## Getting Started
 
-Open `seedapp.xcodeproj` in Xcode, select the `seedapp` scheme, and run the app on a simulator or device.
+Open `learn-kana.xcodeproj` in Xcode, select the `LearnKana` scheme, and run the app on a simulator or device.

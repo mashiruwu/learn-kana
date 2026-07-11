@@ -7,13 +7,13 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		8B9936112F07E44600F570F8 /* seedapp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = seedapp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8B9936112F07E44600F570F8 /* LearnKana.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LearnKana.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		8B9936132F07E44600F570F8 /* seedapp */ = {
+		8B9936132F07E44600F570F8 /* LearnKana */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = seedapp;
+			path = LearnKana;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -32,7 +32,7 @@
 		8B9936082F07E44600F570F8 = {
 			isa = PBXGroup;
 			children = (
-				8B9936132F07E44600F570F8 /* seedapp */,
+				8B9936132F07E44600F570F8 /* LearnKana */,
 				8B9936122F07E44600F570F8 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -40,7 +40,7 @@
 		8B9936122F07E44600F570F8 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				8B9936112F07E44600F570F8 /* seedapp.app */,
+				8B9936112F07E44600F570F8 /* LearnKana.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,9 +48,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		8B9936102F07E44600F570F8 /* seedapp */ = {
+		8B9936102F07E44600F570F8 /* LearnKana */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 8B99361C2F07E44700F570F8 /* Build configuration list for PBXNativeTarget "seedapp" */;
+			buildConfigurationList = 8B99361C2F07E44700F570F8 /* Build configuration list for PBXNativeTarget "LearnKana" */;
 			buildPhases = (
 				8B99360D2F07E44600F570F8 /* Sources */,
 				8B99360E2F07E44600F570F8 /* Frameworks */,
@@ -61,13 +61,13 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				8B9936132F07E44600F570F8 /* seedapp */,
+				8B9936132F07E44600F570F8 /* LearnKana */,
 			);
-			name = seedapp;
+			name = LearnKana;
 			packageProductDependencies = (
 			);
-			productName = seedapp;
-			productReference = 8B9936112F07E44600F570F8 /* seedapp.app */;
+			productName = LearnKana;
+			productReference = 8B9936112F07E44600F570F8 /* LearnKana.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -85,7 +85,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 8B99360C2F07E44600F570F8 /* Build configuration list for PBXProject "seedapp" */;
+			buildConfigurationList = 8B99360C2F07E44600F570F8 /* Build configuration list for PBXProject "learn-kana" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -99,7 +99,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				8B9936102F07E44600F570F8 /* seedapp */,
+				8B9936102F07E44600F570F8 /* LearnKana */,
 			);
 		};
 /* End PBXProject section */
@@ -315,7 +315,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		8B99360C2F07E44600F570F8 /* Build configuration list for PBXProject "seedapp" */ = {
+		8B99360C2F07E44600F570F8 /* Build configuration list for PBXProject "learn-kana" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				8B99361A2F07E44700F570F8 /* Debug */,
@@ -324,7 +324,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		8B99361C2F07E44700F570F8 /* Build configuration list for PBXNativeTarget "seedapp" */ = {
+		8B99361C2F07E44700F570F8 /* Build configuration list for PBXNativeTarget "LearnKana" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				8B99361D2F07E44700F570F8 /* Debug */,
