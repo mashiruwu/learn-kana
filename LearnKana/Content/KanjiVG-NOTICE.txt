@@ -1,0 +1,9 @@
+Kana stroke-order data
+
+Derived from KanjiVG, copyright Ulrich Apel and contributors.
+Source: https://github.com/KanjiVG/kanjivg/tree/9b39713b8901dbd8ac7fc69d27935168e3e44553
+Project: https://kanjivg.tagaini.net/
+License: Creative Commons Attribution-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Changes: selected hiragana and katakana stroke paths were sampled into normalized points and serialized as kana-strokes.json. This derived data file is distributed under the same license. The full license accompanies the data. The application code is independent of that dataset.

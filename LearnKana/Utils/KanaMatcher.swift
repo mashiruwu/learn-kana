@@ -44,6 +44,9 @@ struct KanaMatcher {
         if let alt = hiraganaKatakanaSwap(for: kana) {
             set.insert(alt)
         }
+        if let character = KanaCatalog.character(kana), let other = KanaCatalog.counterpart(of: character) {
+            set.insert(other.kana)
+        }
         return Array(set)
     }
     
@@ -65,7 +68,7 @@ struct KanaMatcher {
     }
     
     static func romajiForKana(_ kana: String) -> String? {
-        return KanaData.allBasicKana.first(where: { $0.kana == kana })?.romaji
+        return KanaCatalog.character(kana)?.romaji
     }
     
     static func kanaOnly(from s: String) -> String {

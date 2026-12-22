@@ -11,26 +11,26 @@ enum DrawingGuideIssue {
     var title: String {
         switch self {
         case .tooSmall:
-            return "Draw it bigger."
+            return String(localized: "Draw it bigger.")
         case .tooLarge:
-            return "Stay inside the guide."
+            return String(localized: "Stay inside the guide.")
         case .offCenter:
-            return "Center it on the guide lines."
+            return String(localized: "Center it on the guide lines.")
         case .tooFewStrokes:
-            return "Add a little more shape."
+            return String(localized: "Add a little more shape.")
         }
     }
     
     var message: String {
         switch self {
         case .tooSmall:
-            return "Use more of the box so the character reaches the guide area."
+            return String(localized: "Use more of the box so the character reaches the guide area.")
         case .tooLarge:
-            return "Keep the strokes inside the dashed guide boundary."
+            return String(localized: "Keep the strokes inside the dashed guide.")
         case .offCenter:
-            return "Place the character around the crossing guide lines."
+            return String(localized: "Place the character around the crossing guide lines.")
         case .tooFewStrokes:
-            return "Draw the full kana before checking."
+            return String(localized: "Draw the full kana before checking.")
         }
     }
 }

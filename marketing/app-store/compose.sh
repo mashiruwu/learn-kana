@@ -1,0 +1,12 @@
+#!/bin/bash
+# Draws the App Store images (iPhone 6.9", 1320 x 2868) from the photos capture.sh took,
+# and the app icon. Usage: compose.sh <screens-dir> <out-dir>   |   compose.sh icon <appiconset-dir>
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"; work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT
+# Nori is the app's own drawing, held still.
+{ echo 'import SwiftUI'
+  awk '/^struct NoriMascot/,/^}/' "$here/../../Shared/NoriMascot.swift"
+} > "$work/Mascot.swift"
+grep -q 'struct NoriMascot' "$work/Mascot.swift"
+xcrun swiftc -parse-as-library -O "$here/Artwork.swift" "$work/Mascot.swift" -o "$work/compose"
+"$work/compose" "$here/content.json" "$@"
