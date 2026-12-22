@@ -1,0 +1,107 @@
+{
+  "en": {
+    "locale": "en_US",
+    "headlines": {
+      "today": [
+        "Learn kana",
+        "in 5 minutes a day"
+      ],
+      "intro": [
+        "A story for",
+        "every character"
+      ],
+      "quiz": [
+        "Never mix up",
+        "look-alikes again"
+      ],
+      "chart": [
+        "Watch all 208",
+        "kana fill in"
+      ],
+      "today-dark": [
+        "Reviews right before",
+        "you'd forget"
+      ],
+      "trace": [
+        "Follow each stroke,",
+        "write with confidence"
+      ]
+    },
+    "chips": {
+      "streak": "12 days",
+      "sound": "ne",
+      "correct": "nu",
+      "learned": "28 learned"
+    }
+  },
+  "pt-BR": {
+    "locale": "pt_BR",
+    "headlines": {
+      "today": [
+        "Aprenda kana em",
+        "5 minutos por dia"
+      ],
+      "intro": [
+        "Uma história para",
+        "cada caractere"
+      ],
+      "quiz": [
+        "Nunca mais confunda",
+        "os parecidos"
+      ],
+      "chart": [
+        "Veja os 208 kana",
+        "se completando"
+      ],
+      "today-dark": [
+        "Revisões logo antes",
+        "de você esquecer"
+      ],
+      "trace": [
+        "Siga cada traço,",
+        "escreva com confiança"
+      ]
+    },
+    "chips": {
+      "streak": "12 dias",
+      "sound": "ne",
+      "correct": "nu",
+      "learned": "28 aprendidos"
+    }
+  },
+  "es": {
+    "locale": "es_ES",
+    "headlines": {
+      "today": [
+        "Aprende kana en",
+        "5 minutos al día"
+      ],
+      "intro": [
+        "Una historia para",
+        "cada carácter"
+      ],
+      "quiz": [
+        "No vuelvas a confundir",
+        "los parecidos"
+      ],
+      "chart": [
+        "Mira cómo se llenan",
+        "los 208 kana"
+      ],
+      "today-dark": [
+        "Repasos justo antes",
+        "de que olvides"
+      ],
+      "trace": [
+        "Sigue cada trazo,",
+        "escribe con confianza"
+      ]
+    },
+    "chips": {
+      "streak": "12 días",
+      "sound": "ne",
+      "correct": "nu",
+      "learned": "28 aprendidos"
+    }
+  }
+}
