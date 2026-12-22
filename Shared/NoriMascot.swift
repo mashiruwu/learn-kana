@@ -62,7 +62,7 @@ struct NoriMascot: View {
         drawFace(in: body, time: time, isStatic: isStatic)
 
         if mood == .thinking {
-            for (index, dot) in [(30.0, -170.0, 5.0), (44.0, -186.0, 7.0), (62.0, -204.0, 9.0)].enumerated() {
+            for (index, dot) in [(38.0, -156.0, 5.0), (52.0, -168.0, 7.0), (70.0, -180.0, 9.0)].enumerated() {
                 let pulse = isStatic ? 1 : 0.6 + 0.4 * sin(time * 3 - Double(index))
                 body.fill(Path(ellipseIn: CGRect(x: dot.0 - dot.2, y: dot.1 - dot.2, width: dot.2 * 2, height: dot.2 * 2)),
                           with: .color(LingraphDesign.Colors.primary.opacity(pulse)))

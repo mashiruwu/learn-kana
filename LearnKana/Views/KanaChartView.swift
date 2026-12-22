@@ -35,13 +35,14 @@ struct KanaChartView: View {
         let all = KanaCatalog.characters(for: script)
         let learned = store.learnedCount(in: all)
         let mastered = store.masteredCount(in: all)
-        return VStack(alignment: .leading, spacing: D.Spacing.small) {
-            HStack {
+        return HStack(spacing: D.Spacing.medium) {
+            NoriMascot(mood: learned == all.count ? .celebrating : .greeting).frame(width: 72, height: 72)
+            VStack(alignment: .leading, spacing: D.Spacing.small) {
                 Text("\(learned) of \(all.count) learned").font(D.Typography.headline).foregroundStyle(D.Colors.label)
-                Spacer()
-                Pill(text: String(localized: "\(mastered) mastered"), systemImage: "star.fill", tint: D.Colors.success)
+                ProgressBar(value: Double(learned) / Double(all.count))
+                Label("\(mastered) mastered", systemImage: "star.fill")
+                    .font(D.Typography.footnote.weight(.semibold)).foregroundStyle(D.Colors.success)
             }
-            ProgressBar(value: Double(learned) / Double(all.count))
         }
         .surfaceCard()
         .accessibilityElement(children: .combine)

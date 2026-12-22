@@ -129,7 +129,8 @@ extension UIColor {
 private struct ElevationModifier: ViewModifier {
     @Environment(\.colorScheme) private var colorScheme
     func body(content: Content) -> some View {
-        content.shadow(color: .black.opacity(colorScheme == .dark ? 0.40 : 0.08),
+        // Grouped, so only the card casts a shadow and texts stay crisp.
+        content.compositingGroup().shadow(color: .black.opacity(colorScheme == .dark ? 0.40 : 0.08),
                        radius: colorScheme == .dark ? 2 : 8, x: 0, y: colorScheme == .dark ? 1 : 4)
     }
 }

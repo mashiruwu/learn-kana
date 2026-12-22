@@ -53,7 +53,9 @@ struct OnboardingView: View {
 
     private var welcome: some View {
         VStack(spacing: D.Spacing.xLarge) {
-            NoriMascot(mood: .greeting).frame(width: 200, height: 200).padding(.top, D.Spacing.section)
+            TodayArtwork(glyphs: ["あ", "ア", "ね"]).frame(height: 230)
+                .clipShape(RoundedRectangle(cornerRadius: D.Radius.largeTile, style: .continuous))
+                .padding(.top, D.Spacing.small)
             VStack(spacing: D.Spacing.small) {
                 Text("Hi, I'm Nori!").font(D.Typography.largeTitle).foregroundStyle(D.Colors.label)
                 Text("Let's learn to read, hear and write Japanese kana — a few minutes a day.")

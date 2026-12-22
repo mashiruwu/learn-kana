@@ -115,7 +115,13 @@ struct KanaHeroCard: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, D.Spacing.xLarge)
-        .background(D.Illustration.tint(for: kana.id, large: true), in: RoundedRectangle(cornerRadius: D.Radius.card, style: .continuous))
+        .background {
+            ZStack {
+                D.Illustration.tint(for: kana.id, large: true)
+                SeigaihaPattern()
+            }
+            .clipShape(RoundedRectangle(cornerRadius: D.Radius.card, style: .continuous))
+        }
     }
 }
 
@@ -190,14 +196,15 @@ struct ChoiceStepView: View {
     var body: some View {
         VStack(spacing: D.Spacing.large) {
             promptView
-            Spacer(minLength: 0)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: D.Spacing.medium), count: typeSize.isAccessibilitySize ? 1 : 2),
                       spacing: D.Spacing.medium) {
                 ForEach(Array(options.enumerated()), id: \.element.0) { index, option in
                     optionButton(value: option.0, label: option.1).entrance(index)
                 }
             }
-            feedbackBar
+            // Room for the answer is always reserved, so the options never jump under the finger.
+            VStack(spacing: 0) { feedbackBar }.frame(maxWidth: .infinity, minHeight: 100, alignment: .top)
+            Spacer(minLength: 0)
         }
     }
 
@@ -207,11 +214,12 @@ struct ChoiceStepView: View {
             case .glyph(let kana):
                 Text("How do you read this?").font(D.Typography.sectionCaption).textCase(.uppercase).foregroundStyle(D.Colors.labelSecondary)
                 Text(verbatim: kana.kana)
-                    .font(.system(size: 112, weight: .medium, design: .rounded))
+                    .font(.system(size: 144, weight: .medium, design: .rounded))
+                    .minimumScaleFactor(0.5)
                     .foregroundStyle(D.Colors.label)
-                    .frame(maxWidth: .infinity, minHeight: 200)
-                    .background(D.Colors.surface, in: RoundedRectangle(cornerRadius: D.Radius.card, style: .continuous))
-                    .lingraphElevation()
+                    .padding(.bottom, D.Spacing.section)
+                    .frame(maxWidth: .infinity, minHeight: 160, maxHeight: 420)
+                    .background { promptBackground }
                     .reaction(trigger: model.reactionCount, correct: model.feedback == .correct)
             case .sound(let kana):
                 Text("Which kana do you hear?").font(D.Typography.sectionCaption).textCase(.uppercase).foregroundStyle(D.Colors.labelSecondary)
@@ -221,9 +229,9 @@ struct ChoiceStepView: View {
                         Text("Play again").font(D.Typography.headline)
                     }
                     .foregroundStyle(D.Colors.primary)
-                    .frame(maxWidth: .infinity, minHeight: 200)
-                    .background(D.Colors.surface, in: RoundedRectangle(cornerRadius: D.Radius.card, style: .continuous))
-                    .lingraphElevation()
+                    .padding(.bottom, D.Spacing.section)
+                    .frame(maxWidth: .infinity, minHeight: 160, maxHeight: 420)
+                    .background { promptBackground }
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text("Play the sound again"))
@@ -234,6 +242,18 @@ struct ChoiceStepView: View {
                 }
             }
         }
+    }
+
+    /// Waves on the kana's tint, with Nori keeping company and cheering a right answer.
+    private var promptBackground: some View {
+        ZStack(alignment: .bottomTrailing) {
+            D.Illustration.tint(for: kana.id, large: true)
+            SeigaihaPattern()
+            NoriMascot(mood: model.feedback == .correct ? .celebrating : model.isAnswered ? .greeting : .thinking)
+                .frame(width: 96, height: 96)
+                .padding(D.Spacing.small)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: D.Radius.card, style: .continuous))
     }
 
     private func optionButton(value: String, label: String) -> some View {
@@ -282,8 +302,6 @@ struct ChoiceStepView: View {
                 Button("Continue", action: model.next).buttonStyle(PrimaryButtonStyle())
             }
             .transition(.move(edge: .bottom).combined(with: .opacity))
-        } else {
-            Color.clear.frame(height: D.Spacing.primaryControlHeight)
         }
     }
 }
