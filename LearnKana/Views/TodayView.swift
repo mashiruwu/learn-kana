@@ -35,6 +35,7 @@ struct TodayView: View {
                 .padding(.bottom, D.Spacing.section)
                 .readableColumn()
             }
+            .statusBarBacking(D.Colors.background)
             .background(D.Colors.background)
             .toolbar(.hidden, for: .navigationBar)
             .sheet(item: $detailKana) { kana in KanaDetailView(kana: kana, launch: $launch) }
@@ -231,5 +232,14 @@ struct WeekStrip: View {
             }
         }
         .surfaceCard(padding: D.Spacing.medium)
+    }
+}
+
+extension View {
+    /// Screens without a navigation bar: content scrolls away behind the clock and battery instead of under them.
+    func statusBarBacking(_ color: Color) -> some View {
+        safeAreaInset(edge: .top, spacing: 0) {
+            Color.clear.frame(height: 0).background(color, ignoresSafeAreaEdges: .top)
+        }
     }
 }
