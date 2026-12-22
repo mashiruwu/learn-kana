@@ -1,0 +1,1290 @@
+{
+  "あ": {
+    "word": "あめ",
+    "wordRomaji": "ame",
+    "meaning": {
+      "en": "rain",
+      "pt-BR": "chuva",
+      "es": "lluvia"
+    },
+    "mnemonic": {
+      "en": "あ is an acrobat swinging through a hoop, shouting \"A!\"",
+      "pt-BR": "あ é um acrobata girando no aro e gritando \"A!\"",
+      "es": "あ es un acróbata girando en un aro y gritando \"¡A!\""
+    }
+  },
+  "い": {
+    "word": "いぬ",
+    "wordRomaji": "inu",
+    "meaning": {
+      "en": "dog",
+      "pt-BR": "cachorro",
+      "es": "perro"
+    },
+    "mnemonic": {
+      "en": "い is two eels swimming side by side: \"I\", as in EEl",
+      "pt-BR": "い são duas irmãs lado a lado: \"I\" de irmã",
+      "es": "い son dos islas vecinas, una junto a la otra: \"I\" de isla"
+    }
+  },
+  "う": {
+    "word": "うみ",
+    "wordRomaji": "umi",
+    "meaning": {
+      "en": "sea",
+      "pt-BR": "mar",
+      "es": "mar"
+    },
+    "mnemonic": {
+      "en": "う is someone curled up with a cap on, groaning \"U\" (oo) from a tummy ache",
+      "pt-BR": "う é uma uva caindo de um galhinho curvo: \"U\" de uva",
+      "es": "う es una uña curvita con una rayita encima: \"U\" de uña"
+    }
+  },
+  "え": {
+    "word": "えび",
+    "wordRomaji": "ebi",
+    "meaning": {
+      "en": "shrimp",
+      "pt-BR": "camarão",
+      "es": "camarón"
+    },
+    "mnemonic": {
+      "en": "え is an exotic bird strutting with a crest, crying \"E!\" (like \"eh\")",
+      "pt-BR": "え é uma escada torta com um degrau no topo: \"E\" de escada",
+      "es": "え es una escalera torcida con un escalón arriba: \"E\" de escalera"
+    }
+  },
+  "お": {
+    "word": "おにぎり",
+    "wordRomaji": "onigiri",
+    "meaning": {
+      "en": "rice ball",
+      "pt-BR": "bolinho de arroz",
+      "es": "bola de arroz"
+    },
+    "mnemonic": {
+      "en": "お has a tiny moon orbiting on its right, and you gasp \"O!\"",
+      "pt-BR": "お tem uma bolinha voando à direita, como um ovo: \"O\" de ovo",
+      "es": "お tiene un ojito flotando a su derecha: \"O\" de ojo"
+    }
+  },
+  "か": {
+    "word": "かさ",
+    "wordRomaji": "kasa",
+    "meaning": {
+      "en": "umbrella",
+      "pt-BR": "guarda-chuva",
+      "es": "paraguas"
+    },
+    "mnemonic": {
+      "en": "か is a karate kick sending a sweat drop flying: \"KA!\"",
+      "pt-BR": "か é um carateca chutando e voando uma gota de suor: \"KA!\"",
+      "es": "か es un karateca pateando y salpicando una gota: \"¡KA!\""
+    }
+  },
+  "き": {
+    "word": "きつね",
+    "wordRomaji": "kitsune",
+    "meaning": {
+      "en": "fox",
+      "pt-BR": "raposa",
+      "es": "zorro"
+    },
+    "mnemonic": {
+      "en": "き is a key with TWO teeth on its shaft: \"KI\" for key (さ has one bar)",
+      "pt-BR": "き é uma chave com DOIS dentes que range \"KI\" ao girar (さ tem um traço)",
+      "es": "き es una llave con DOS dientes que chirría \"KI\" (さ tiene una raya)"
+    }
+  },
+  "く": {
+    "word": "くつ",
+    "wordRomaji": "kutsu",
+    "meaning": {
+      "en": "shoes",
+      "pt-BR": "sapatos",
+      "es": "zapatos"
+    },
+    "mnemonic": {
+      "en": "く is the open beak of a cuckoo calling \"KU, KU!\"",
+      "pt-BR": "く é o bico aberto de um cuco cantando \"KU, KU!\"",
+      "es": "く es el pico abierto de un cucú cantando \"¡KU, KU!\""
+    }
+  },
+  "け": {
+    "word": "けむり",
+    "wordRomaji": "kemuri",
+    "meaning": {
+      "en": "smoke",
+      "pt-BR": "fumaça",
+      "es": "humo"
+    },
+    "mnemonic": {
+      "en": "け is a keg with a tap sticking out of its side: \"KE\" for keg",
+      "pt-BR": "け é um portão com uma tranca ao lado; alguém pergunta \"KÊ?\"",
+      "es": "け es un queso cortado junto a un cuchillo: \"KE\" de queso"
+    }
+  },
+  "こ": {
+    "word": "ことり",
+    "wordRomaji": "kotori",
+    "meaning": {
+      "en": "little bird",
+      "pt-BR": "passarinho",
+      "es": "pajarito"
+    },
+    "mnemonic": {
+      "en": "こ is two koi fish swimming one above the other: \"KO\"",
+      "pt-BR": "こ são duas cobras deitadas, uma sobre a outra: \"KO\" de cobra",
+      "es": "こ son dos cocodrilos acostados, uno sobre otro: \"KO\" de cocodrilo"
+    }
+  },
+  "さ": {
+    "word": "さかな",
+    "wordRomaji": "sakana",
+    "meaning": {
+      "en": "fish",
+      "pt-BR": "peixe",
+      "es": "pez"
+    },
+    "mnemonic": {
+      "en": "さ is a sail with only ONE crossbar, catching wind: \"SA\" for sail",
+      "pt-BR": "さ é um saci de uma perna só e um braço só: \"SA\" de saci",
+      "es": "さ es una sartén con UN solo travesaño en el mango: \"SA\" de sartén"
+    }
+  },
+  "し": {
+    "word": "しお",
+    "wordRomaji": "shio",
+    "meaning": {
+      "en": "salt",
+      "pt-BR": "sal",
+      "es": "sal"
+    },
+    "mnemonic": {
+      "en": "し is a shepherd's hook lying low in the grass: \"SHI\"",
+      "pt-BR": "し é um anzol que pescou um chinelo: \"SHI\" de chinelo",
+      "es": "し es un anzuelo; pesca en silencio y di \"¡SHI!\" para no espantar peces"
+    }
+  },
+  "す": {
+    "word": "すし",
+    "wordRomaji": "sushi",
+    "meaning": {
+      "en": "sushi",
+      "pt-BR": "sushi",
+      "es": "sushi"
+    },
+    "mnemonic": {
+      "en": "す is a swing with a loop in its rope; Sue swings and sings \"SU\"",
+      "pt-BR": "す é um surfista dando um loop na onda: \"SU\" de surfe",
+      "es": "す es un surfista dando una vuelta en la ola: \"SU\" de surf"
+    }
+  },
+  "せ": {
+    "word": "せみ",
+    "wordRomaji": "semi",
+    "meaning": {
+      "en": "cicada",
+      "pt-BR": "cigarra",
+      "es": "cigarra"
+    },
+    "mnemonic": {
+      "en": "せ is a set of shelves with one bent leg: \"SE\" for SEt",
+      "pt-BR": "せ parece uma cela com a grade torta: \"SE\" de cela",
+      "es": "せ es una seta caída con el tallo doblado: \"SE\" de seta"
+    }
+  },
+  "そ": {
+    "word": "そら",
+    "wordRomaji": "sora",
+    "meaning": {
+      "en": "sky",
+      "pt-BR": "céu",
+      "es": "cielo"
+    },
+    "mnemonic": {
+      "en": "そ zigzags like a needle sewing a seam: \"SO\" for sew",
+      "pt-BR": "そ é o vapor subindo em zigue-zague da sopa: \"SO\" de sopa",
+      "es": "そ es el vapor que sube en zigzag de la sopa: \"SO\" de sopa"
+    }
+  },
+  "た": {
+    "word": "たこ",
+    "wordRomaji": "tako",
+    "meaning": {
+      "en": "octopus",
+      "pt-BR": "polvo",
+      "es": "pulpo"
+    },
+    "mnemonic": {
+      "en": "た is a little \"t\" standing next to an \"a\": \"TA\"",
+      "pt-BR": "た é um \"t\" com um \"a\" grudadinho do lado: \"TA\"",
+      "es": "た es una \"t\" con una \"a\" pegadita al lado: \"TA\""
+    }
+  },
+  "ち": {
+    "word": "ちず",
+    "wordRomaji": "chizu",
+    "meaning": {
+      "en": "map",
+      "pt-BR": "mapa",
+      "es": "mapa"
+    },
+    "mnemonic": {
+      "en": "ち is a cheerleader kicking one leg forward: \"CHI\"",
+      "pt-BR": "ち é um tigre sentado de perfil: \"CHI\", como o \"ti\" de tigre",
+      "es": "ち es un chico sentado con las piernas dobladas: \"CHI\" de chico"
+    }
+  },
+  "つ": {
+    "word": "つき",
+    "wordRomaji": "tsuki",
+    "meaning": {
+      "en": "moon",
+      "pt-BR": "lua",
+      "es": "luna"
+    },
+    "mnemonic": {
+      "en": "つ is a tsunami wave curling over: \"TSU\"",
+      "pt-BR": "つ é uma onda de tsunami se curvando: \"TSU\"",
+      "es": "つ es una ola de tsunami que se enrosca: \"TSU\""
+    }
+  },
+  "て": {
+    "word": "てがみ",
+    "wordRomaji": "tegami",
+    "meaning": {
+      "en": "letter",
+      "pt-BR": "carta",
+      "es": "carta"
+    },
+    "mnemonic": {
+      "en": "て is a hand reaching out to take something; て even means hand: \"TE\"",
+      "pt-BR": "て é um telhado com a calha caída: \"TE\" de telhado",
+      "es": "て es un techo con la canaleta caída: \"TE\" de techo"
+    }
+  },
+  "と": {
+    "word": "とり",
+    "wordRomaji": "tori",
+    "meaning": {
+      "en": "bird",
+      "pt-BR": "pássaro",
+      "es": "pájaro"
+    },
+    "mnemonic": {
+      "en": "と is a toe with a thorn stuck in it: \"TO\" for toe",
+      "pt-BR": "と é um tomate com um palito espetado: \"TO\" de tomate",
+      "es": "と es un tomate con un palillo clavado: \"TO\" de tomate"
+    }
+  },
+  "な": {
+    "word": "なつ",
+    "wordRomaji": "natsu",
+    "meaning": {
+      "en": "summer",
+      "pt-BR": "verão",
+      "es": "verano"
+    },
+    "mnemonic": {
+      "en": "な is a nacho beside a dripping loop of cheese: \"NA\" for NAcho",
+      "pt-BR": "な é um nadador segurando uma boia: \"NA\" de nadar",
+      "es": "な es un nadador con un flotador en la mano: \"NA\" de nadar"
+    }
+  },
+  "に": {
+    "word": "にわ",
+    "wordRomaji": "niwa",
+    "meaning": {
+      "en": "garden",
+      "pt-BR": "jardim",
+      "es": "jardín"
+    },
+    "mnemonic": {
+      "en": "に is a knee bent beside two short lines: \"NI\" for knee",
+      "pt-BR": "に é um ninho ao lado de dois galhos: \"NI\" de ninho",
+      "es": "に es un niño junto a dos escalones: \"NI\" de niño"
+    }
+  },
+  "ぬ": {
+    "word": "ぬの",
+    "wordRomaji": "nuno",
+    "meaning": {
+      "en": "cloth",
+      "pt-BR": "pano",
+      "es": "tela"
+    },
+    "mnemonic": {
+      "en": "ぬ is a noodle tied with a loop at the end: \"NU\" (め has no loop)",
+      "pt-BR": "ぬ é um nó com lacinho no fim: \"NU\" (め não tem laço)",
+      "es": "ぬ es un nudo con lazo en la punta: \"NU\" de nudo (め no tiene lazo)"
+    }
+  },
+  "ね": {
+    "word": "ねこ",
+    "wordRomaji": "neko",
+    "meaning": {
+      "en": "cat",
+      "pt-BR": "gato",
+      "es": "gato"
+    },
+    "mnemonic": {
+      "en": "ね is a cat whose tail curls into a loop: \"NE\" for neko (cat)",
+      "pt-BR": "ね é um gato com o rabo enrolado num laço: \"NE\" de neko, gato",
+      "es": "ね es un gato con la cola en rizo: \"NE\" de neko, gato"
+    }
+  },
+  "の": {
+    "word": "のり",
+    "wordRomaji": "nori",
+    "meaning": {
+      "en": "seaweed",
+      "pt-BR": "alga",
+      "es": "alga"
+    },
+    "mnemonic": {
+      "en": "の is a big \"NO\" sign: a circle with a slash through it",
+      "pt-BR": "の é um nó girando como redemoinho: \"NO\" de nó",
+      "es": "の es una señal de prohibido: un círculo tachado que dice \"¡NO!\""
+    }
+  },
+  "は": {
+    "word": "はな",
+    "wordRomaji": "hana",
+    "meaning": {
+      "en": "flower",
+      "pt-BR": "flor",
+      "es": "flor"
+    },
+    "mnemonic": {
+      "en": "は is someone laughing \"HA!\" next to a pole (ほ has an extra top line)",
+      "pt-BR": "は é alguém rindo \"HA!\" ao lado de um poste (ほ tem um traço a mais)",
+      "es": "は es alguien riendo \"¡JA!\" junto a un poste: suena \"HA\" (ほ tiene otra raya)"
+    }
+  },
+  "ひ": {
+    "word": "ひと",
+    "wordRomaji": "hito",
+    "meaning": {
+      "en": "person",
+      "pt-BR": "pessoa",
+      "es": "persona"
+    },
+    "mnemonic": {
+      "en": "ひ is a big wide grin giggling \"HEE\": \"HI\"",
+      "pt-BR": "ひ é um sorrisão dando risada: \"HI\", soa como \"rí\"",
+      "es": "ひ es una gran sonrisa riendo \"¡JI, JI!\": suena \"HI\""
+    }
+  },
+  "ふ": {
+    "word": "ふね",
+    "wordRomaji": "fune",
+    "meaning": {
+      "en": "boat",
+      "pt-BR": "barco",
+      "es": "barco"
+    },
+    "mnemonic": {
+      "en": "ふ is someone blowing out candles, little puffs flying: \"FU!\"",
+      "pt-BR": "ふ é alguém soprando velas, fumacinha voando: \"FU\" de fumaça",
+      "es": "ふ es alguien soplando velas, con humito volando: \"¡FU!\""
+    }
+  },
+  "へ": {
+    "word": "へや",
+    "wordRomaji": "heya",
+    "meaning": {
+      "en": "room",
+      "pt-BR": "quarto",
+      "es": "cuarto"
+    },
+    "mnemonic": {
+      "en": "へ is a small hill; you reach the top and wave \"HEY!\": \"HE\"",
+      "pt-BR": "へ é um morrinho; ao subir você ofega \"RÊ\": soa \"HE\"",
+      "es": "へ es una colina; al subirla jadeas \"¡JE!\": suena \"HE\""
+    }
+  },
+  "ほ": {
+    "word": "ほし",
+    "wordRomaji": "hoshi",
+    "meaning": {
+      "en": "star",
+      "pt-BR": "estrela",
+      "es": "estrella"
+    },
+    "mnemonic": {
+      "en": "ほ is は with an extra hat line, like Santa laughing \"HO HO!\"",
+      "pt-BR": "ほ é は com um chapéu extra: Papai Noel rindo \"HO HO!\"",
+      "es": "ほ es は con un sombrero extra: Papá Noel riendo \"¡JO, JO!\""
+    }
+  },
+  "ま": {
+    "word": "まど",
+    "wordRomaji": "mado",
+    "meaning": {
+      "en": "window",
+      "pt-BR": "janela",
+      "es": "ventana"
+    },
+    "mnemonic": {
+      "en": "ま is a mama with her apron string tied in a loop: \"MA\"",
+      "pt-BR": "ま é uma mamãe com o laço do avental: \"MA\"",
+      "es": "ま es una mamá con el lazo del delantal: \"MA\""
+    }
+  },
+  "み": {
+    "word": "みみ",
+    "wordRomaji": "mimi",
+    "meaning": {
+      "en": "ear",
+      "pt-BR": "orelha",
+      "es": "oreja"
+    },
+    "mnemonic": {
+      "en": "み is a music note with a curly loop, singing do-re-\"MI\"",
+      "pt-BR": "み é uma nota musical enrolada cantando dó-ré-\"MI\"",
+      "es": "み es una nota musical enroscada cantando do-re-\"MI\""
+    }
+  },
+  "む": {
+    "word": "むし",
+    "wordRomaji": "mushi",
+    "meaning": {
+      "en": "bug",
+      "pt-BR": "inseto",
+      "es": "insecto"
+    },
+    "mnemonic": {
+      "en": "む is a cow with a curly tail going \"MOO\": \"MU\"",
+      "pt-BR": "む é uma vaca de rabo enrolado mugindo \"MU!\"",
+      "es": "む es una vaca de cola rizada mugiendo \"¡MU!\""
+    }
+  },
+  "め": {
+    "word": "め",
+    "wordRomaji": "me",
+    "meaning": {
+      "en": "eye",
+      "pt-BR": "olho",
+      "es": "ojo"
+    },
+    "mnemonic": {
+      "en": "め is an eye with a crossed lash and NO loop at the end: \"ME\" (ぬ loops)",
+      "pt-BR": "め é um olho com cílio cruzado, sem laço no fim: \"ME\" (ぬ tem laço)",
+      "es": "め es un ojo con pestaña cruzada, sin lazo al final: \"ME\" (ぬ sí lo tiene)"
+    }
+  },
+  "も": {
+    "word": "もも",
+    "wordRomaji": "momo",
+    "meaning": {
+      "en": "peach",
+      "pt-BR": "pêssego",
+      "es": "durazno"
+    },
+    "mnemonic": {
+      "en": "も is a fishhook with two worms, to catch MOre fish: \"MO\"",
+      "pt-BR": "も é um anzol com duas iscas para pegar moreias: \"MO\"",
+      "es": "も es un anzuelo con dos cebos para pescar morenas: \"MO\""
+    }
+  },
+  "や": {
+    "word": "やま",
+    "wordRomaji": "yama",
+    "meaning": {
+      "en": "mountain",
+      "pt-BR": "montanha",
+      "es": "montaña"
+    },
+    "mnemonic": {
+      "en": "や is a yak with one horn up and a big snout: \"YA\" for yak",
+      "pt-BR": "や é um iaque com chifre e focinho: \"YA\" de iaque",
+      "es": "や es un yak con un cuerno y su hocico: \"YA\" de yak"
+    }
+  },
+  "ゆ": {
+    "word": "ゆき",
+    "wordRomaji": "yuki",
+    "meaning": {
+      "en": "snow",
+      "pt-BR": "neve",
+      "es": "nieve"
+    },
+    "mnemonic": {
+      "en": "ゆ is a fish making a U-turn in a pond: \"YU\" like \"you\"",
+      "pt-BR": "ゆ é um peixe fazendo a curva em U: \"YU\", como em \"iu-hu!\"",
+      "es": "ゆ es un pez dando vuelta en U: \"YU\", como en \"¡yu-ju!\""
+    }
+  },
+  "よ": {
+    "word": "よる",
+    "wordRomaji": "yoru",
+    "meaning": {
+      "en": "night",
+      "pt-BR": "noite",
+      "es": "noche"
+    },
+    "mnemonic": {
+      "en": "よ is a yo-yo dangling from a finger: \"YO\"",
+      "pt-BR": "よ é um ioiô pendurado no dedo: \"YO\" de ioiô",
+      "es": "よ es un yoyó colgando del dedo: \"YO\" de yoyó"
+    }
+  },
+  "ら": {
+    "word": "らくだ",
+    "wordRomaji": "rakuda",
+    "meaning": {
+      "en": "camel",
+      "pt-BR": "camelo",
+      "es": "camello"
+    },
+    "mnemonic": {
+      "en": "ら is a rabbit sitting with one ear up: \"RA\" for rabbit",
+      "pt-BR": "ら é uma arara sentada com uma pena em pé: \"RA\" como em \"arara\"",
+      "es": "ら es una rana sentada con una patita arriba: \"RA\" de rana"
+    }
+  },
+  "り": {
+    "word": "りんご",
+    "wordRomaji": "ringo",
+    "meaning": {
+      "en": "apple",
+      "pt-BR": "maçã",
+      "es": "manzana"
+    },
+    "mnemonic": {
+      "en": "り is two reeds growing by a river: \"RI\" for reed",
+      "pt-BR": "り são dois palitos de picolé: \"RI\", com o r leve de \"caro\"",
+      "es": "り son dos ríos paralelos bajando: \"RI\" de río"
+    }
+  },
+  "る": {
+    "word": "くるま",
+    "wordRomaji": "kuruma",
+    "meaning": {
+      "en": "car",
+      "pt-BR": "carro",
+      "es": "carro"
+    },
+    "mnemonic": {
+      "en": "る is ろ with a curly loop at its tail, like a ruby ring: \"RU\"",
+      "pt-BR": "る é ろ com um laço no rabo, como um anel: \"RU\", como em \"duro\"",
+      "es": "る es ろ con un rulo en la cola: \"RU\" de rulo"
+    }
+  },
+  "れ": {
+    "word": "れいぞうこ",
+    "wordRomaji": "reizōko",
+    "meaning": {
+      "en": "refrigerator",
+      "pt-BR": "geladeira",
+      "es": "refrigerador"
+    },
+    "mnemonic": {
+      "en": "れ ends with a leg kicking straight out: \"RE\" (わ curls in, ね loops)",
+      "pt-BR": "れ termina com uma perna esticada num chute: \"RE\" (わ curva, ね laça)",
+      "es": "れ termina como un remo estirado: \"RE\" de remo (わ se curva, ね hace lazo)"
+    }
+  },
+  "ろ": {
+    "word": "ろうそく",
+    "wordRomaji": "rōsoku",
+    "meaning": {
+      "en": "candle",
+      "pt-BR": "vela",
+      "es": "vela"
+    },
+    "mnemonic": {
+      "en": "ろ is る without the loop, a road with no roundabout: \"RO\"",
+      "pt-BR": "ろ é る sem laço, como a roda sem o eixo: \"RO\", r leve de \"caro\"",
+      "es": "ろ es る sin rulo, como una ruta sin rotonda: \"RO\""
+    }
+  },
+  "わ": {
+    "word": "わに",
+    "wordRomaji": "wani",
+    "meaning": {
+      "en": "crocodile",
+      "pt-BR": "crocodilo",
+      "es": "cocodrilo"
+    },
+    "mnemonic": {
+      "en": "わ is someone with a rounded back going \"WAH!\" (れ kicks out instead)",
+      "pt-BR": "わ é alguém de costas curvadas dizendo \"UAU!\": \"WA\" (れ chuta)",
+      "es": "わ es alguien con la espalda curvada diciendo \"¡guau!\": \"WA\" (れ patea)"
+    }
+  },
+  "を": {
+    "word": "みずをのむ",
+    "wordRomaji": "mizu o nomu",
+    "meaning": {
+      "en": "drink water",
+      "pt-BR": "beber água",
+      "es": "tomar agua"
+    },
+    "mnemonic": {
+      "en": "を is someone swinging on a rope yelling \"WO-ah!\" (said \"o\")",
+      "pt-BR": "を é alguém se balançando na corda gritando \"UÔU!\": \"WO\", soa \"o\"",
+      "es": "を es alguien colgado de una cuerda gritando \"¡uoh!\": \"WO\", suena \"o\""
+    }
+  },
+  "ん": {
+    "word": "ほん",
+    "wordRomaji": "hon",
+    "meaning": {
+      "en": "book",
+      "pt-BR": "livro",
+      "es": "libro"
+    },
+    "mnemonic": {
+      "en": "ん is a lowercase \"n\" scribbled in one quick stroke: \"N\"",
+      "pt-BR": "ん é um \"n\" minúsculo rabiscado num traço só: \"N\"",
+      "es": "ん es una \"n\" minúscula garabateada de un trazo: \"N\""
+    }
+  },
+  "ア": {
+    "word": "アイス",
+    "wordRomaji": "aisu",
+    "meaning": {
+      "en": "ice cream",
+      "pt-BR": "sorvete",
+      "es": "helado"
+    },
+    "mnemonic": {
+      "en": "ア is an axe hanging on a wall hook: \"A\" for axe",
+      "pt-BR": "ア é uma árvore torta pelo vento: \"A\" de árvore",
+      "es": "ア es un árbol doblado por el viento: \"A\" de árbol"
+    }
+  },
+  "イ": {
+    "word": "インク",
+    "wordRomaji": "inku",
+    "meaning": {
+      "en": "ink",
+      "pt-BR": "tinta",
+      "es": "tinta"
+    },
+    "mnemonic": {
+      "en": "イ is a leaning easel: \"I\", as in EEsel",
+      "pt-BR": "イ é uma ilha com uma palmeira inclinada: \"I\" de ilha",
+      "es": "イ es una isla con una palmera inclinada: \"I\" de isla"
+    }
+  },
+  "ウ": {
+    "word": "ウインク",
+    "wordRomaji": "uinku",
+    "meaning": {
+      "en": "wink",
+      "pt-BR": "piscadela",
+      "es": "guiño"
+    },
+    "mnemonic": {
+      "en": "ウ is ワ with a little horn on top, like a unicorn: \"U\" (oo)",
+      "pt-BR": "ウ é ワ com um chifrinho no topo, como um unicórnio: \"U\"",
+      "es": "ウ es ワ con un cuernito arriba, como un unicornio: \"U\""
+    }
+  },
+  "エ": {
+    "word": "エアコン",
+    "wordRomaji": "eakon",
+    "meaning": {
+      "en": "air conditioner",
+      "pt-BR": "ar-condicionado",
+      "es": "aire acondicionado"
+    },
+    "mnemonic": {
+      "en": "エ is an elevator shaft seen from the side, floor and ceiling: \"E\"",
+      "pt-BR": "エ é o poço de um elevador, com chão e teto: \"E\" de elevador",
+      "es": "エ es el hueco de un elevador, con piso y techo: \"E\" de elevador"
+    }
+  },
+  "オ": {
+    "word": "オレンジ",
+    "wordRomaji": "orenji",
+    "meaning": {
+      "en": "orange",
+      "pt-BR": "laranja",
+      "es": "naranja"
+    },
+    "mnemonic": {
+      "en": "オ is an opera singer with arms spread wide, belting \"O!\"",
+      "pt-BR": "オ é alguém de braços abertos cantando \"Ô!\"",
+      "es": "オ es alguien con los brazos abiertos cantando \"¡OH!\""
+    }
+  },
+  "カ": {
+    "word": "カメラ",
+    "wordRomaji": "kamera",
+    "meaning": {
+      "en": "camera",
+      "pt-BR": "câmera",
+      "es": "cámara"
+    },
+    "mnemonic": {
+      "en": "カ is か without the sweat drop, still a karate kick: \"KA\"",
+      "pt-BR": "カ é か sem a gota de suor, ainda um chute de carateca: \"KA\"",
+      "es": "カ es か sin la gota de sudor, sigue siendo una patada: \"KA\""
+    }
+  },
+  "キ": {
+    "word": "キウイ",
+    "wordRomaji": "kiui",
+    "meaning": {
+      "en": "kiwi",
+      "pt-BR": "kiwi",
+      "es": "kiwi"
+    },
+    "mnemonic": {
+      "en": "キ is a key with two teeth, just like き: \"KI\" for key",
+      "pt-BR": "キ é uma chave de dois dentes, igual a き: \"KI\"",
+      "es": "キ es una llave de dos dientes, igual que き: \"KI\""
+    }
+  },
+  "ク": {
+    "word": "クッキー",
+    "wordRomaji": "kukkī",
+    "meaning": {
+      "en": "cookie",
+      "pt-BR": "biscoito",
+      "es": "galleta"
+    },
+    "mnemonic": {
+      "en": "ク is a cuckoo's beak, plain inside: \"KU\" (タ adds a tick, ケ a long arm)",
+      "pt-BR": "ク é o bico de um cuco, vazio por dentro: \"KU\" (タ tem tracinho)",
+      "es": "ク es el pico de un cucú, vacío por dentro: \"KU\" (タ tiene rayita)"
+    }
+  },
+  "ケ": {
+    "word": "ケーキ",
+    "wordRomaji": "kēki",
+    "meaning": {
+      "en": "cake",
+      "pt-BR": "bolo",
+      "es": "pastel"
+    },
+    "mnemonic": {
+      "en": "ケ is a slice of cake with a candle poking out to the right: \"KE\"",
+      "pt-BR": "ケ é uma fatia de bolo com uma vela espetada: \"KE\" de kēki, bolo",
+      "es": "ケ es una cuña de queso con un palillo saliendo: \"KE\" de queso"
+    }
+  },
+  "コ": {
+    "word": "コーヒー",
+    "wordRomaji": "kōhī",
+    "meaning": {
+      "en": "coffee",
+      "pt-BR": "café",
+      "es": "café"
+    },
+    "mnemonic": {
+      "en": "コ is a coffee box open on the left: \"KO\" (ユ has a long base)",
+      "pt-BR": "コ é uma caixa de copos aberta à esquerda: \"KO\" (ユ tem base longa)",
+      "es": "コ es una caja de cocos abierta a la izquierda: \"KO\" (ユ tiene base larga)"
+    }
+  },
+  "サ": {
+    "word": "サラダ",
+    "wordRomaji": "sarada",
+    "meaning": {
+      "en": "salad",
+      "pt-BR": "salada",
+      "es": "ensalada"
+    },
+    "mnemonic": {
+      "en": "サ is a salad fork with two bent prongs: \"SA\" for salad",
+      "pt-BR": "サ é um garfo de salada com dois dentes tortos: \"SA\" de salada",
+      "es": "サ es un tenedor de dos dientes listo para la salsa: \"SA\" de salsa"
+    }
+  },
+  "シ": {
+    "word": "シャツ",
+    "wordRomaji": "shatsu",
+    "meaning": {
+      "en": "shirt",
+      "pt-BR": "camisa",
+      "es": "camisa"
+    },
+    "mnemonic": {
+      "en": "シ: drops on the left, last stroke sweeps UP like a smile: \"SHI\" (ツ falls)",
+      "pt-BR": "シ tem gotas à esquerda e um traço que SOBE, \"xiii\": \"SHI\" (ツ desce)",
+      "es": "シ tiene gotas a la izquierda y un trazo que SUBE: \"SHI\" (ツ baja)"
+    }
+  },
+  "ス": {
+    "word": "スープ",
+    "wordRomaji": "sūpu",
+    "meaning": {
+      "en": "soup",
+      "pt-BR": "sopa",
+      "es": "sopa"
+    },
+    "mnemonic": {
+      "en": "ス is a skier swooshing down a slope: \"SU\"",
+      "pt-BR": "ス é um surfista inclinado na prancha: \"SU\" de surfe",
+      "es": "ス es un surfista inclinado sobre la tabla: \"SU\" de surf"
+    }
+  },
+  "セ": {
+    "word": "セーター",
+    "wordRomaji": "sētā",
+    "meaning": {
+      "en": "sweater",
+      "pt-BR": "suéter",
+      "es": "suéter"
+    },
+    "mnemonic": {
+      "en": "セ is せ with a leg missing, the shelf SEt still standing: \"SE\"",
+      "pt-BR": "セ é せ sem uma perninha, a cela ainda de pé: \"SE\"",
+      "es": "セ es せ sin una patita, la seta sigue en pie: \"SE\""
+    }
+  },
+  "ソ": {
+    "word": "ソース",
+    "wordRomaji": "sōsu",
+    "meaning": {
+      "en": "sauce",
+      "pt-BR": "molho",
+      "es": "salsa"
+    },
+    "mnemonic": {
+      "en": "ソ: one drop, then a long stroke pouring DOWN like sauce: \"SO\" (ン rises)",
+      "pt-BR": "ソ é sopa escorrendo de cima para BAIXO: \"SO\" (ン sobe)",
+      "es": "ソ es sopa cayendo de arriba hacia ABAJO: \"SO\" (ン sube)"
+    }
+  },
+  "タ": {
+    "word": "タオル",
+    "wordRomaji": "taoru",
+    "meaning": {
+      "en": "towel",
+      "pt-BR": "toalha",
+      "es": "toalla"
+    },
+    "mnemonic": {
+      "en": "タ is ク with a tag hanging inside, like on a towel: \"TA\"",
+      "pt-BR": "タ é ク com um tracinho dentro, como uma tampa: \"TA\"",
+      "es": "タ es ク con una rayita dentro, como una tapa: \"TA\""
+    }
+  },
+  "チ": {
+    "word": "チーズ",
+    "wordRomaji": "chīzu",
+    "meaning": {
+      "en": "cheese",
+      "pt-BR": "queijo",
+      "es": "queso"
+    },
+    "mnemonic": {
+      "en": "チ has a slanted top like a cheese wedge: \"CHI\" (テ's top is flat)",
+      "pt-BR": "チ tem o topo inclinado como fatia de queijo: \"CHI\" (テ é reto)",
+      "es": "チ tiene el techo inclinado como una chimenea: \"CHI\" (テ lo tiene recto)"
+    }
+  },
+  "ツ": {
+    "word": "ツアー",
+    "wordRomaji": "tsuā",
+    "meaning": {
+      "en": "tour",
+      "pt-BR": "excursão",
+      "es": "tour"
+    },
+    "mnemonic": {
+      "en": "ツ: drops on top, last stroke crashes DOWN like a tsunami: \"TSU\" (シ rises)",
+      "pt-BR": "ツ tem gotas em cima e um traço que DESCE como tsunami: \"TSU\" (シ sobe)",
+      "es": "ツ tiene gotas arriba y un trazo que BAJA como tsunami: \"TSU\" (シ sube)"
+    }
+  },
+  "テ": {
+    "word": "テレビ",
+    "wordRomaji": "terebi",
+    "meaning": {
+      "en": "TV",
+      "pt-BR": "televisão",
+      "es": "televisión"
+    },
+    "mnemonic": {
+      "en": "テ is a TV antenna with a flat top bar: \"TE\" for TElevision",
+      "pt-BR": "テ é uma antena de TV de topo reto: \"TE\" de televisão",
+      "es": "テ es una antena de TV de techo recto: \"TE\" de televisión"
+    }
+  },
+  "ト": {
+    "word": "トマト",
+    "wordRomaji": "tomato",
+    "meaning": {
+      "en": "tomato",
+      "pt-BR": "tomate",
+      "es": "tomate"
+    },
+    "mnemonic": {
+      "en": "ト is a tomato stake with one side branch: \"TO\" for tomato",
+      "pt-BR": "ト é a estaca do tomateiro com um galhinho: \"TO\" de tomate",
+      "es": "ト es la estaca de una tomatera con una ramita: \"TO\" de tomate"
+    }
+  },
+  "ナ": {
+    "word": "ナイフ",
+    "wordRomaji": "naifu",
+    "meaning": {
+      "en": "knife",
+      "pt-BR": "faca",
+      "es": "cuchillo"
+    },
+    "mnemonic": {
+      "en": "ナ is a cross with a nail leaning on it: \"NA\" for NAil",
+      "pt-BR": "ナ é uma cruz com um nariz torto: \"NA\" de nariz",
+      "es": "ナ es una cruz con la nariz torcida: \"NA\" de nariz"
+    }
+  },
+  "ニ": {
+    "word": "ニュース",
+    "wordRomaji": "nyūsu",
+    "meaning": {
+      "en": "news",
+      "pt-BR": "notícias",
+      "es": "noticias"
+    },
+    "mnemonic": {
+      "en": "ニ is two lines, like two knees side by side: \"NI\" for knee",
+      "pt-BR": "ニ são dois traços, como os galhos de um ninho: \"NI\" de ninho",
+      "es": "ニ son dos rayas, como dos niños acostados: \"NI\" de niño"
+    }
+  },
+  "ヌ": {
+    "word": "ヌードル",
+    "wordRomaji": "nūdoru",
+    "meaning": {
+      "en": "noodles",
+      "pt-BR": "macarrão",
+      "es": "fideos"
+    },
+    "mnemonic": {
+      "en": "ヌ is a noodle hook with a chopstick through it: \"NU\" (メ is just an X)",
+      "pt-BR": "ヌ é um macarrão com um hashi cruzado: \"NU\" (メ é só um X)",
+      "es": "ヌ es un fideo con un palillo cruzado: \"NU\" (メ es solo una X)"
+    }
+  },
+  "ネ": {
+    "word": "ネクタイ",
+    "wordRomaji": "nekutai",
+    "meaning": {
+      "en": "necktie",
+      "pt-BR": "gravata",
+      "es": "corbata"
+    },
+    "mnemonic": {
+      "en": "ネ is a necktie knot under a collar: \"NE\" for NEcktie",
+      "pt-BR": "ネ é o nó de uma gravata no colarinho: \"NE\" de nekutai, gravata",
+      "es": "ネ es el nudo de una corbata bajo el cuello: \"NE\" de nekutai, corbata"
+    }
+  },
+  "ノ": {
+    "word": "ノート",
+    "wordRomaji": "nōto",
+    "meaning": {
+      "en": "notebook",
+      "pt-BR": "caderno",
+      "es": "cuaderno"
+    },
+    "mnemonic": {
+      "en": "ノ is one slash crossing something out: \"NO!\" (メ adds a second slash)",
+      "pt-BR": "ノ é um risco só, de quem diz \"NÃO\": \"NO\" (メ tem dois riscos)",
+      "es": "ノ es una sola raya que tacha algo: \"¡NO!\" (メ tiene dos rayas)"
+    }
+  },
+  "ハ": {
+    "word": "ハンバーガー",
+    "wordRomaji": "hanbāgā",
+    "meaning": {
+      "en": "hamburger",
+      "pt-BR": "hambúrguer",
+      "es": "hamburguesa"
+    },
+    "mnemonic": {
+      "en": "ハ is a burger bun split in two halves: \"HA\" for HAmburger",
+      "pt-BR": "ハ é um nariz espirrando \"HA-tchim!\": \"HA\"",
+      "es": "ハ es una nariz estornudando \"¡JA-chís!\": suena \"HA\""
+    }
+  },
+  "ヒ": {
+    "word": "ヒーター",
+    "wordRomaji": "hītā",
+    "meaning": {
+      "en": "heater",
+      "pt-BR": "aquecedor",
+      "es": "calefactor"
+    },
+    "mnemonic": {
+      "en": "ヒ is a heel with a spur sticking out: \"HI\" (hee)",
+      "pt-BR": "ヒ é uma cadeira de lado; alguém senta e dá risada \"rí\": \"HI\"",
+      "es": "ヒ es una silla de lado; alguien se sienta y ríe \"¡JI!\": \"HI\""
+    }
+  },
+  "フ": {
+    "word": "フォーク",
+    "wordRomaji": "fōku",
+    "meaning": {
+      "en": "fork",
+      "pt-BR": "garfo",
+      "es": "tenedor"
+    },
+    "mnemonic": {
+      "en": "フ is a flag flapping in a gust, \"FU!\" (ワ has a left leg)",
+      "pt-BR": "フ é uma bandeira ao vento soprando \"FU!\" (ワ tem perninha)",
+      "es": "フ es una bandera al viento soplando \"¡FU!\" (ワ tiene patita)"
+    }
+  },
+  "ヘ": {
+    "word": "ヘリコプター",
+    "wordRomaji": "herikoputā",
+    "meaning": {
+      "en": "helicopter",
+      "pt-BR": "helicóptero",
+      "es": "helicóptero"
+    },
+    "mnemonic": {
+      "en": "ヘ is the same little hill as へ: wave from the top, \"HEY!\": \"HE\"",
+      "pt-BR": "ヘ é o mesmo morrinho de へ: ofegue \"RÊ\" no topo: \"HE\"",
+      "es": "ヘ es la misma colina de へ: jadea \"¡JE!\" en la cima: \"HE\""
+    }
+  },
+  "ホ": {
+    "word": "ホテル",
+    "wordRomaji": "hoteru",
+    "meaning": {
+      "en": "hotel",
+      "pt-BR": "hotel",
+      "es": "hotel"
+    },
+    "mnemonic": {
+      "en": "ホ is a cross on two little feet, a hotel sign: \"HO\" for HOtel",
+      "pt-BR": "ホ é uma cruz de hospital com perninhas: \"HO\", soa como \"rô\"",
+      "es": "ホ es una cruz con patitas; Papá Noel ríe \"¡JO!\": suena \"HO\""
+    }
+  },
+  "マ": {
+    "word": "マスク",
+    "wordRomaji": "masuku",
+    "meaning": {
+      "en": "mask",
+      "pt-BR": "máscara",
+      "es": "mascarilla"
+    },
+    "mnemonic": {
+      "en": "マ is a face mask with its strap hanging down: \"MA\" for MAsk",
+      "pt-BR": "マ é uma máscara com o elástico pendurado: \"MA\" de máscara",
+      "es": "マ es una máscara con la liga colgando: \"MA\" de máscara"
+    }
+  },
+  "ミ": {
+    "word": "ミルク",
+    "wordRomaji": "miruku",
+    "meaning": {
+      "en": "milk",
+      "pt-BR": "leite",
+      "es": "leche"
+    },
+    "mnemonic": {
+      "en": "ミ is three drops of milk falling: \"MI\" for MIlk",
+      "pt-BR": "ミ são três grãos de milho caindo: \"MI\" de milho",
+      "es": "ミ son tres gotas de miel cayendo: \"MI\" de miel"
+    }
+  },
+  "ム": {
+    "word": "ムース",
+    "wordRomaji": "mūsu",
+    "meaning": {
+      "en": "mousse",
+      "pt-BR": "musse",
+      "es": "mousse"
+    },
+    "mnemonic": {
+      "en": "ム is a cow's pointy snout going \"MOO\": \"MU\"",
+      "pt-BR": "ム é o focinho pontudo de uma vaca mugindo \"MU!\"",
+      "es": "ム es el hocico puntiagudo de una vaca mugiendo \"¡MU!\""
+    }
+  },
+  "メ": {
+    "word": "メロン",
+    "wordRomaji": "meron",
+    "meaning": {
+      "en": "melon",
+      "pt-BR": "melão",
+      "es": "melón"
+    },
+    "mnemonic": {
+      "en": "メ is an X marking where to cut the melon: \"ME\" (ノ is one slash)",
+      "pt-BR": "メ é um X marcando o melão: \"ME\" de melão (ノ é um risco só)",
+      "es": "メ es una X marcando el melón: \"ME\" de melón (ノ es una sola raya)"
+    }
+  },
+  "モ": {
+    "word": "モデル",
+    "wordRomaji": "moderu",
+    "meaning": {
+      "en": "model",
+      "pt-BR": "modelo",
+      "es": "modelo"
+    },
+    "mnemonic": {
+      "en": "モ is も straightened into a coat hook: \"MO\" for MOdel's coat",
+      "pt-BR": "モ é も esticado, virando um cabide: \"MO\" de moda",
+      "es": "モ es も estirado, convertido en perchero: \"MO\" de moda"
+    }
+  },
+  "ヤ": {
+    "word": "タイヤ",
+    "wordRomaji": "taiya",
+    "meaning": {
+      "en": "tire",
+      "pt-BR": "pneu",
+      "es": "llanta"
+    },
+    "mnemonic": {
+      "en": "ヤ is a yak's horn sticking out from its head: \"YA\" for yak",
+      "pt-BR": "ヤ é o chifre de um iaque saindo da cabeça: \"YA\" de iaque",
+      "es": "ヤ es el cuerno de un yak saliendo de su cabeza: \"YA\" de yak"
+    }
+  },
+  "ユ": {
+    "word": "ユニフォーム",
+    "wordRomaji": "yunifōmu",
+    "meaning": {
+      "en": "uniform",
+      "pt-BR": "uniforme",
+      "es": "uniforme"
+    },
+    "mnemonic": {
+      "en": "ユ is a \"U\" lying sideways on a long base: \"YU\" (コ has no long base)",
+      "pt-BR": "ユ é um \"U\" deitado com base comprida: \"YU\" (コ não tem)",
+      "es": "ユ es una \"U\" acostada con base larga: \"YU\" (コ no la tiene)"
+    }
+  },
+  "ヨ": {
+    "word": "ヨーグルト",
+    "wordRomaji": "yōguruto",
+    "meaning": {
+      "en": "yogurt",
+      "pt-BR": "iogurte",
+      "es": "yogur"
+    },
+    "mnemonic": {
+      "en": "ヨ is a backwards E, like three yoga mats stacked: \"YO\"",
+      "pt-BR": "ヨ é um E ao contrário, de iogurte: \"YO\"",
+      "es": "ヨ es una E al revés, como tres capas de yogur: \"YO\""
+    }
+  },
+  "ラ": {
+    "word": "ラジオ",
+    "wordRomaji": "rajio",
+    "meaning": {
+      "en": "radio",
+      "pt-BR": "rádio",
+      "es": "radio"
+    },
+    "mnemonic": {
+      "en": "ラ is a radio with a flat antenna on top: \"RA\" for RAdio",
+      "pt-BR": "ラ é um rádio com antena no topo: \"RA\", r leve como em \"cara\"",
+      "es": "ラ es una radio con antena arriba: \"RA\" de radio"
+    }
+  },
+  "リ": {
+    "word": "リボン",
+    "wordRomaji": "ribon",
+    "meaning": {
+      "en": "ribbon",
+      "pt-BR": "fita",
+      "es": "listón"
+    },
+    "mnemonic": {
+      "en": "リ is the two tails of a ribbon hanging down: \"RI\" for RIbbon",
+      "pt-BR": "リ são as duas pontas de uma fita: \"RI\" de ribon, r leve de \"caro\"",
+      "es": "リ son las dos puntas de un listón: \"RI\" de ribon"
+    }
+  },
+  "ル": {
+    "word": "ルビー",
+    "wordRomaji": "rubī",
+    "meaning": {
+      "en": "ruby",
+      "pt-BR": "rubi",
+      "es": "rubí"
+    },
+    "mnemonic": {
+      "en": "ル is two roots, one curling outward: \"RU\" for ROOt",
+      "pt-BR": "ル são duas pernas, uma chutando: \"RU\" de rubi, r leve",
+      "es": "ル son dos raíces, una curvada hacia afuera: \"RU\" de rubí"
+    }
+  },
+  "レ": {
+    "word": "レモン",
+    "wordRomaji": "remon",
+    "meaning": {
+      "en": "lemon",
+      "pt-BR": "limão",
+      "es": "limón"
+    },
+    "mnemonic": {
+      "en": "レ is a lemon peel curling up at the end: \"RE\" for lemon's \"re\"",
+      "pt-BR": "レ é a casca do limão enrolando para cima: \"RE\" de remon, limão",
+      "es": "レ es un remo con la pala hacia arriba: \"RE\" de remo"
+    }
+  },
+  "ロ": {
+    "word": "ロボット",
+    "wordRomaji": "robotto",
+    "meaning": {
+      "en": "robot",
+      "pt-BR": "robô",
+      "es": "robot"
+    },
+    "mnemonic": {
+      "en": "ロ is a square robot head: \"RO\" for ROBOT",
+      "pt-BR": "ロ é a cabeça quadrada de um robô: \"RO\" de robô",
+      "es": "ロ es la cabeza cuadrada de un robot: \"RO\" de robot"
+    }
+  },
+  "ワ": {
+    "word": "ワイン",
+    "wordRomaji": "wain",
+    "meaning": {
+      "en": "wine",
+      "pt-BR": "vinho",
+      "es": "vino"
+    },
+    "mnemonic": {
+      "en": "ワ is a wine glass tipped over: \"WA\" (ウ has a horn, フ no left leg)",
+      "pt-BR": "ワ é uma taça de vinho virada: \"WA\" (ウ tem chifre, フ não tem perna)",
+      "es": "ワ es una copa de vino volcada: \"WA\" (ウ tiene cuerno, フ no tiene pata)"
+    }
+  },
+  "ヲ": {
+    "word": "ヲタク",
+    "wordRomaji": "wotaku",
+    "meaning": {
+      "en": "otaku (superfan)",
+      "pt-BR": "otaku (fã)",
+      "es": "otaku (fanático)"
+    },
+    "mnemonic": {
+      "en": "ヲ is フ with an extra bar, a crane hoisting \"WO\" (said \"o\")",
+      "pt-BR": "ヲ é フ com uma barra extra, um guindaste gritando \"UÔ\": soa \"o\"",
+      "es": "ヲ es フ con una barra extra, una grúa gritando \"¡UOH!\": suena \"o\""
+    }
+  },
+  "ン": {
+    "word": "パン",
+    "wordRomaji": "pan",
+    "meaning": {
+      "en": "bread",
+      "pt-BR": "pão",
+      "es": "pan"
+    },
+    "mnemonic": {
+      "en": "ン: one drop, then a stroke rising UP from below: \"N\" (ソ falls down)",
+      "pt-BR": "ン tem uma gota e um traço que SOBE de baixo: \"N\" (ソ desce)",
+      "es": "ン tiene una gota y un trazo que SUBE desde abajo: \"N\" (ソ baja)"
+    }
+  }
+}
