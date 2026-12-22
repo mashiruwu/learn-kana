@@ -51,8 +51,8 @@ struct DrawingGuideAnalyzer {
         let metrics = metrics(for: drawing, canvasSize: canvasSize)
         let normalMode = strictness == "Normal"
         let minimumCoverage: CGFloat = normalMode ? 0.24 : 0.18
-        let centerTolerance: CGFloat = normalMode ? 0.24 : 0.32
-        let guideSlackRatio: CGFloat = normalMode ? 0.03 : 0.06
+        let centerTolerance: CGFloat = 0.24
+        let guideSlackRatio: CGFloat = 0.03
         let allowedBounds = guideRect(in: canvasSize).insetBy(
             dx: -canvasSize.width * guideSlackRatio,
             dy: -canvasSize.height * guideSlackRatio
@@ -69,6 +69,9 @@ struct DrawingGuideAnalyzer {
             return .tooSmall
         }
         
+        // The matcher ignores size and position, so staying on the guide is only asked for in Normal mode.
+        guard normalMode else { return nil }
+
         if !allowedBounds.contains(metrics.bounds) {
             return .tooLarge
         }

@@ -11,6 +11,15 @@ struct StrokeOrder {
         return decoded
     }()
 
+    /// Compares drawings with these same references.
+    static let matcher = KanaShapeMatcher(references: data.mapValues { strokes in
+        strokes.map { $0.filter { $0.count == 2 }.map { CGPoint(x: $0[0], y: $0[1]) } }
+    })
+
+    static func points(of drawing: PKDrawing) -> [[CGPoint]] {
+        drawing.strokes.map { stroke in stroke.path.map { $0.location.applying(stroke.transform) } }
+    }
+
     static func reference(for kana: String) -> [[CGPoint]] {
         let glyphs = Array(kana)
         return glyphs.enumerated().flatMap { index, glyph -> [[CGPoint]] in
@@ -29,14 +38,11 @@ struct StrokeOrder {
     }
 
     static func issue(drawing: PKDrawing, reference: [[CGPoint]]) -> String? {
-        let actual = drawing.strokes.map { stroke in
-            stroke.path.map { $0.location.applying(stroke.transform) }
-        }
-        return issue(actual: actual, reference: reference)
+        issue(actual: points(of: drawing), reference: reference)
     }
 
     /// Compare relative starts and directions with generous handwriting tolerances.
-    /// Vision remains responsible for recognizing the overall shape.
+    /// `KanaShapeMatcher` is responsible for recognizing the overall shape.
     static func issue(actual: [[CGPoint]], reference: [[CGPoint]]) -> String? {
         guard !reference.isEmpty else { return nil }
         guard actual.count == reference.count else {

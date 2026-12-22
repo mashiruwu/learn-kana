@@ -6,14 +6,14 @@ Learn Kana is an iOS handwriting practice app for hiragana and katakana.
 
 - Practice kana through trace, copy, and recall modes
 - Draw directly on a PencilKit canvas
-- Get instant handwriting feedback using Apple's Vision framework
+- Get instant handwriting feedback by comparing your strokes with each kana's shape, on device
 - Review characters that need more practice
 - Toggle romaji, guide lines, haptics, and strictness settings
 
 ## Requirements
 
 - Xcode
-- iOS simulator or device with PencilKit and Vision support
+- iOS simulator or device with PencilKit support
 
 ## Getting Started
 
