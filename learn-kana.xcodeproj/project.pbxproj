@@ -6,11 +6,29 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		8BAA0000000000000000000F /* LingraphWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8BAA00000000000000000004 /* LingraphWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8BAA00000000000000000011 = {isa = PBXContainerItemProxy; containerPortal = 8B9936092F07E44600F570F8 /* Project object */; proxyType = 1; remoteGlobalIDString = 8BAA00000000000000000006; remoteInfo = LingraphWidget; };
+		8BAA00000000000000000013 = {isa = PBXContainerItemProxy; containerPortal = 8B9936092F07E44600F570F8 /* Project object */; proxyType = 1; remoteGlobalIDString = 8B9936102F07E44600F570F8; remoteInfo = LearnKana; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8BAA0000000000000000000E /* Embed Foundation Extensions */ = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (8BAA0000000000000000000F /* LingraphWidget.appex in Embed Foundation Extensions */, ); name = "Embed Foundation Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		8B9936112F07E44600F570F8 /* LearnKana.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LearnKana.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8BAA00000000000000000004 /* LingraphWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LingraphWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		8BAA00000000000000000005 /* LearnKanaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LearnKanaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		8BAA00000000000000000001 /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Shared; sourceTree = "<group>"; };
+		8BAA00000000000000000002 /* LingraphWidget */ = {isa = PBXFileSystemSynchronizedRootGroup; path = LingraphWidget; sourceTree = "<group>"; };
+		8BAA00000000000000000003 /* LearnKanaTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = LearnKanaTests; sourceTree = "<group>"; };
 		8B9936132F07E44600F570F8 /* LearnKana */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = LearnKana;
@@ -19,6 +37,8 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		8BAA00000000000000000009 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		8BAA0000000000000000000C = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		8B99360E2F07E44600F570F8 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -33,6 +53,9 @@
 			isa = PBXGroup;
 			children = (
 				8B9936132F07E44600F570F8 /* LearnKana */,
+				8BAA00000000000000000001 /* Shared */,
+				8BAA00000000000000000002 /* LingraphWidget */,
+				8BAA00000000000000000003 /* LearnKanaTests */,
 				8B9936122F07E44600F570F8 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +64,8 @@
 			isa = PBXGroup;
 			children = (
 				8B9936112F07E44600F570F8 /* LearnKana.app */,
+				8BAA00000000000000000004 /* LingraphWidget.appex */,
+				8BAA00000000000000000005 /* LearnKanaTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,6 +73,8 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		8BAA00000000000000000006 /* LingraphWidget */ = {isa = PBXNativeTarget; buildConfigurationList = 8BAA00000000000000000014; buildPhases = (8BAA00000000000000000008, 8BAA00000000000000000009, 8BAA0000000000000000000A, ); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (8BAA00000000000000000002, 8BAA00000000000000000001, ); name = LingraphWidget; packageProductDependencies = (); productName = LingraphWidget; productReference = 8BAA00000000000000000004; productType = "com.apple.product-type.app-extension"; };
+		8BAA00000000000000000007 /* LearnKanaTests */ = {isa = PBXNativeTarget; buildConfigurationList = 8BAA00000000000000000017; buildPhases = (8BAA0000000000000000000B, 8BAA0000000000000000000C, 8BAA0000000000000000000D, ); buildRules = (); dependencies = (8BAA00000000000000000012, ); fileSystemSynchronizedGroups = (8BAA00000000000000000003, ); name = LearnKanaTests; packageProductDependencies = (); productName = LearnKanaTests; productReference = 8BAA00000000000000000005; productType = "com.apple.product-type.bundle.unit-test"; };
 		8B9936102F07E44600F570F8 /* LearnKana */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8B99361C2F07E44700F570F8 /* Build configuration list for PBXNativeTarget "LearnKana" */;
@@ -55,13 +82,16 @@
 				8B99360D2F07E44600F570F8 /* Sources */,
 				8B99360E2F07E44600F570F8 /* Frameworks */,
 				8B99360F2F07E44600F570F8 /* Resources */,
+				8BAA0000000000000000000E /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				8BAA00000000000000000010,
 			);
 			fileSystemSynchronizedGroups = (
 				8B9936132F07E44600F570F8 /* LearnKana */,
+				8BAA00000000000000000001 /* Shared */,
 			);
 			name = LearnKana;
 			packageProductDependencies = (
@@ -83,6 +113,8 @@
 					8B9936102F07E44600F570F8 = {
 						CreatedOnToolsVersion = 26.0.1;
 					};
+					8BAA00000000000000000006 = {CreatedOnToolsVersion = 27.2; };
+					8BAA00000000000000000007 = {CreatedOnToolsVersion = 27.2; TestTargetID = 8B9936102F07E44600F570F8; };
 				};
 			};
 			buildConfigurationList = 8B99360C2F07E44600F570F8 /* Build configuration list for PBXProject "learn-kana" */;
@@ -91,6 +123,8 @@
 			knownRegions = (
 				en,
 				Base,
+				"pt-BR",
+				es,
 			);
 			mainGroup = 8B9936082F07E44600F570F8;
 			minimizedProjectReferenceProxies = 1;
@@ -100,11 +134,15 @@
 			projectRoot = "";
 			targets = (
 				8B9936102F07E44600F570F8 /* LearnKana */,
+				8BAA00000000000000000006 /* LingraphWidget */,
+				8BAA00000000000000000007 /* LearnKanaTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		8BAA0000000000000000000A = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		8BAA0000000000000000000D = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		8B99360F2F07E44600F570F8 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -115,6 +153,8 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		8BAA00000000000000000008 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		8BAA0000000000000000000B = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		8B99360D2F07E44600F570F8 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -124,7 +164,16 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		8BAA00000000000000000010 = {isa = PBXTargetDependency; target = 8BAA00000000000000000006; targetProxy = 8BAA00000000000000000011; };
+		8BAA00000000000000000012 = {isa = PBXTargetDependency; target = 8B9936102F07E44600F570F8; targetProxy = 8BAA00000000000000000013; };
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		8BAA00000000000000000015 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = JZNPKB7CRS; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/LingraphWidget-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = Lingraph; INFOPLIST_KEY_NSHumanReadableCopyright = ""; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", ); MARKETING_VERSION = 2.0; PRODUCT_BUNDLE_IDENTIFIER = com.diegohenrick.learnkana.widget; PRODUCT_NAME = "$(TARGET_NAME)"; SKIP_INSTALL = YES; STRING_CATALOG_GENERATE_SYMBOLS = YES; SWIFT_APPROACHABLE_CONCURRENCY = YES; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";}; name = Debug; };
+		8BAA00000000000000000016 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = JZNPKB7CRS; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/LingraphWidget-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = Lingraph; INFOPLIST_KEY_NSHumanReadableCopyright = ""; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", ); MARKETING_VERSION = 2.0; PRODUCT_BUNDLE_IDENTIFIER = com.diegohenrick.learnkana.widget; PRODUCT_NAME = "$(TARGET_NAME)"; SKIP_INSTALL = YES; STRING_CATALOG_GENERATE_SYMBOLS = YES; SWIFT_APPROACHABLE_CONCURRENCY = YES; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";}; name = Release; };
+		8BAA00000000000000000018 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = JZNPKB7CRS; GENERATE_INFOPLIST_FILE = YES; MARKETING_VERSION = 2.0; PRODUCT_BUNDLE_IDENTIFIER = com.diegohenrick.learnkana.tests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_APPROACHABLE_CONCURRENCY = YES; SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor; SWIFT_EMIT_LOC_STRINGS = NO; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LearnKana.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LearnKana";}; name = Debug; };
+		8BAA00000000000000000019 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = JZNPKB7CRS; GENERATE_INFOPLIST_FILE = YES; MARKETING_VERSION = 2.0; PRODUCT_BUNDLE_IDENTIFIER = com.diegohenrick.learnkana.tests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_APPROACHABLE_CONCURRENCY = YES; SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor; SWIFT_EMIT_LOC_STRINGS = NO; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LearnKana.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LearnKana";}; name = Release; };
 		8B99361A2F07E44700F570F8 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -256,17 +305,18 @@
 				DEVELOPMENT_TEAM = JZNPKB7CRS;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Learn Kana";
+				INFOPLIST_KEY_CFBundleDisplayName = Lingraph;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.diegohenrick.learnkana;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -289,17 +339,18 @@
 				DEVELOPMENT_TEAM = JZNPKB7CRS;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Learn Kana";
+				INFOPLIST_KEY_CFBundleDisplayName = Lingraph;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.diegohenrick.learnkana;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -315,6 +366,8 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		8BAA00000000000000000014 = {isa = XCConfigurationList; buildConfigurations = (8BAA00000000000000000015, 8BAA00000000000000000016, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		8BAA00000000000000000017 = {isa = XCConfigurationList; buildConfigurations = (8BAA00000000000000000018, 8BAA00000000000000000019, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 		8B99360C2F07E44600F570F8 /* Build configuration list for PBXProject "learn-kana" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
