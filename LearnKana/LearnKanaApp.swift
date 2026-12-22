@@ -29,6 +29,7 @@ struct RootView: View {
     @AppStorage(Settings.newPerDay) private var newPerDay = 5
     @AppStorage(Settings.includeWriting) private var includeWriting = true
     @State private var launch: SessionLaunch?
+    @State private var pendingKana: KanaCharacter?
     @State private var tab = ScreenshotSupport.initialTab
 
     var body: some View {
@@ -42,14 +43,26 @@ struct RootView: View {
             } else {
                 OnboardingView {
                     onboarded = true
-                    startFirstLesson()
+                    if pendingKana != nil { openPendingKana() } else { startFirstLesson() }
                 }
             }
         }
-        .fullScreenCover(item: $launch) { item in
+        .fullScreenCover(item: $launch, onDismiss: openPendingKana) { item in
             SessionView(model: SessionModel(plan: item.plan, store: .shared), onKeepGoing: keepGoingAction(for: item))
         }
         .task { ScreenshotSupport.presentIfNeeded(&launch) }
+        .onOpenURL { url in
+            guard let kana = KanaLink.character(from: url) else { return }
+            pendingKana = kana
+            openPendingKana()
+        }
+    }
+
+    private func openPendingKana() {
+        guard onboarded, launch == nil, let kana = pendingKana else { return }
+        pendingKana = nil
+        let plan = SessionPlan(kind: .practice(.write), steps: [.write(kana, trace: true)], newKana: [], reviewKana: [kana])
+        launch = SessionLaunch(plan: plan)
     }
 
     private func startFirstLesson() {

@@ -305,6 +305,7 @@
 				DEVELOPMENT_TEAM = JZNPKB7CRS;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Lingraph-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Lingraph;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -339,6 +340,7 @@
 				DEVELOPMENT_TEAM = JZNPKB7CRS;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Lingraph-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Lingraph;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

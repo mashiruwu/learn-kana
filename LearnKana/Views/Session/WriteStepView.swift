@@ -19,12 +19,14 @@ final class WriteModel {
     private(set) var status: Status = .idle
     private(set) var attempts = 0
     var showHint = false
+    private(set) var strokeTip: String?
 
     var hasInk: Bool { !drawing.strokes.isEmpty }
     var strokeCount: Int { drawing.strokes.count }
 
     func clear() {
         drawing = PKDrawing()
+        strokeTip = nil
         if status != .checking, !isCorrect { status = .idle }
     }
 
@@ -34,6 +36,12 @@ final class WriteModel {
         guard canvasSize.width > 0, hasInk, status != .checking else { return }
         if let issue = DrawingGuideAnalyzer.evaluate(drawing: drawing, canvasSize: canvasSize, strictness: strictness) {
             status = .guide(title: issue.title, message: issue.message)
+            Haptics.play(.warning)
+            return
+        }
+        strokeTip = StrokeOrder.issue(drawing: drawing, reference: StrokeOrder.reference(for: kana.kana))
+        if strictness == "Normal", let strokeTip {
+            status = .guide(title: String(localized: "Check the stroke order."), message: strokeTip)
             Haptics.play(.warning)
             return
         }
@@ -110,8 +118,9 @@ struct WriteStepView: View {
                 .buttonStyle(.plain).foregroundStyle(D.Colors.primary)
                 .accessibilityLabel(Text("Play sound"))
             }
-            if let strokes = kana.strokes {
-                Text("\(strokes) strokes").font(D.Typography.footnote).foregroundStyle(D.Colors.labelTertiary)
+            let count = StrokeOrder.reference(for: kana.kana).count
+            if count > 0 {
+                Text("\(count) strokes").font(D.Typography.footnote).foregroundStyle(D.Colors.labelTertiary)
             }
         }
         .accessibilityElement(children: .contain)
@@ -123,11 +132,17 @@ struct WriteStepView: View {
                 RoundedRectangle(cornerRadius: D.Radius.largeTile, style: .continuous).fill(D.Colors.paper)
                 if guideLines { guides(in: geo.size) }
                 if trace || model.showHint {
-                    Text(verbatim: kana.kana)
-                        .font(.system(size: min(geo.size.width, geo.size.height) * 0.62, weight: .regular))
-                        .foregroundStyle(D.Colors.labelTertiary.opacity(trace ? 0.28 : 0.18))
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
+                    let order = StrokeOrder.reference(for: kana.kana)
+                    if order.isEmpty {
+                        Text(verbatim: kana.kana)
+                            .font(.system(size: min(geo.size.width, geo.size.height) * 0.62, weight: .regular))
+                            .foregroundStyle(D.Colors.labelTertiary.opacity(0.28))
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    } else {
+                        StrokeOrderGuide(strokes: order, rect: DrawingGuideAnalyzer.guideRect(in: geo.size))
+                            .id(kana.id)
+                    }
                 }
                 DrawingCanvasView(drawing: $model.drawing)
                     .clipShape(RoundedRectangle(cornerRadius: D.Radius.largeTile, style: .continuous))
@@ -179,7 +194,10 @@ struct WriteStepView: View {
                 Text(trace ? "Follow the faint shape. Big and centered works best." : "Take your time. Big and centered works best.")
                     .foregroundStyle(D.Colors.labelSecondary)
             case .correct:
-                Label("Nice writing!", systemImage: "checkmark.circle.fill").foregroundStyle(D.Colors.success)
+                VStack(spacing: 2) {
+                    Label("Nice writing!", systemImage: "checkmark.circle.fill").foregroundStyle(D.Colors.success)
+                    if let tip = model.strokeTip { Text(tip).foregroundStyle(D.Colors.labelSecondary) }
+                }
             case .wrong(let recognized):
                 VStack(spacing: 2) {
                     if let recognized, !recognized.isEmpty {
@@ -187,8 +205,8 @@ struct WriteStepView: View {
                     } else {
                         Text("Almost — not quite readable yet.").foregroundStyle(D.Colors.warning)
                     }
-                    if let strokes = kana.strokes, model.strokeCount != strokes {
-                        Text("Tip: \(kana.kana) has \(strokes) strokes, you drew \(model.strokeCount).").foregroundStyle(D.Colors.labelSecondary)
+                    if let tip = model.strokeTip {
+                        Text(tip).foregroundStyle(D.Colors.labelSecondary)
                     } else {
                         Text("Try again, a little slower.").foregroundStyle(D.Colors.labelSecondary)
                     }

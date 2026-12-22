@@ -16,6 +16,24 @@ enum KanaScript: String, Codable, CaseIterable, Identifiable, Sendable {
     var sample: String { self == .hiragana ? "あ" : "ア" }
 }
 
+/// A widget opens a practice session for the specific kana shown on its face.
+enum KanaLink {
+    static func url(for kana: String) -> URL? {
+        var components = URLComponents()
+        components.scheme = "lingraph"
+        components.host = "write"
+        components.queryItems = [URLQueryItem(name: "kana", value: kana)]
+        return components.url
+    }
+
+    static func character(from url: URL) -> KanaCharacter? {
+        guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              components.scheme == "lingraph", components.host == "write",
+              let kana = components.queryItems?.first(where: { $0.name == "kana" })?.value else { return nil }
+        return KanaCatalog.character(kana)
+    }
+}
+
 /// Basic sounds, voiced sounds (dakuten/handakuten) and combinations (yōon).
 enum KanaKind: String, Codable, CaseIterable, Identifiable, Sendable {
     case basic, dakuten, combo

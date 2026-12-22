@@ -64,6 +64,7 @@ struct SettingsView: View {
 
                 Section("About") {
                     LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–")
+                    Link("Stroke-order data: KanjiVG (CC BY-SA 3.0)", destination: URL(string: "https://kanjivg.tagaini.net/")!)
                     Text("Mnemonics and example words written for Lingraph. Pronunciation uses Apple's built-in Japanese voice.")
                         .font(D.Typography.footnote).foregroundStyle(D.Colors.labelSecondary)
                 }

@@ -92,6 +92,7 @@ struct KanaOfTheDayWidget: Widget {
         StaticConfiguration(kind: "KanaOfTheDay", provider: KanaOfTheDayProvider()) { entry in
             KanaOfTheDayView(entry: entry)
                 .containerBackground(D.Colors.surface, for: .widget)
+                .widgetURL(KanaLink.url(for: entry.kana.kana))
         }
         .configurationDisplayName("Kana of the day")
         .description("A new kana every day, with its sound hint and an example word.")
