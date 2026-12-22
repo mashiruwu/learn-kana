@@ -292,10 +292,42 @@ struct SessionTests {
 
 @Suite("Handwriting matcher")
 struct MatcherTests {
-    @Test func acceptsKanaAndCounterpart() {
-        #expect(KanaMatcher.evaluateRecognition(currentKana: "し", combined: "し", candidates: ["し"]))
-        #expect(KanaMatcher.evaluateRecognition(currentKana: "へ", combined: "ヘ", candidates: ["ヘ"]), "へ/ヘ look identical")
-        #expect(!KanaMatcher.evaluateRecognition(currentKana: "ぬ", combined: "め", candidates: ["め"]))
-        #expect(!KanaMatcher.evaluateRecognition(currentKana: "あ", combined: "", candidates: []))
+    private let matcher = StrokeOrder.matcher
+
+    /// A steady but human hand: slanted, uneven proportions, each stroke a little off.
+    private func handwritten(_ strokes: [[CGPoint]], wobble: CGFloat = 0.025) -> [[CGPoint]] {
+        strokes.enumerated().map { index, stroke in
+            let shift: CGFloat = index.isMultiple(of: 2) ? wobble : -wobble
+            return stroke.map { p in
+                CGPoint(x: 40 + 220 * (p.x * 1.08 + 0.1 * (p.y - 0.5) + shift), y: 90 + 220 * (p.y * 0.94 - shift + 0.05 * p.x))
+            }
+        }
+    }
+
+    @Test func readsEveryKana() {
+        for kana in KanaCatalog.all {
+            let reference = StrokeOrder.reference(for: kana.kana)
+            #expect(matcher.evaluate(reference, target: kana.kana, lenient: false).isMatch, "\(kana.kana) as printed")
+            // The two kana of a yōon are half size, so the hand is as steady in proportion.
+            let wobble: CGFloat = kana.kana.count > 1 ? 0.01 : 0.025
+            #expect(matcher.evaluate(handwritten(reference, wobble: wobble), target: kana.kana).isMatch, "\(kana.kana) by hand")
+        }
+    }
+
+    @Test func refusesOtherKana() {
+        for (drawn, asked) in [("め", "ぬ"), ("は", "ば"), ("ば", "ぱ"), ("ね", "れ"), ("さ", "き"), ("シ", "ツ"), ("ソ", "ン"), ("ア", "マ"), ("く", "し")] {
+            let outcome = matcher.evaluate(handwritten(StrokeOrder.reference(for: drawn)), target: asked)
+            #expect(!outcome.isMatch, "\(drawn) isn't \(asked)")
+            #expect(outcome.closest == drawn)
+        }
+    }
+
+    @Test func acceptsJoinedStrokesAndRefusesScribbles() {
+        let ki = StrokeOrder.reference(for: "き")
+        let joined = Array(ki.dropLast(2)) + [ki[ki.count - 2] + ki[ki.count - 1]]
+        #expect(matcher.evaluate(joined, target: "き").isMatch)
+        let scribble = (0..<40).map { CGPoint(x: $0.isMultiple(of: 2) ? 0.1 : 0.9, y: Double($0) / 40) }
+        for kana in ["あ", "き", "の", "ま"] { #expect(!matcher.evaluate([scribble], target: kana).isMatch) }
+        #expect(!matcher.evaluate([], target: "あ").isMatch)
     }
 }

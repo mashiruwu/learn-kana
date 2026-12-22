@@ -4,14 +4,14 @@ import SwiftUI
 private typealias D = LingraphDesign
 
 /// Handwriting check state for one write step.
+@MainActor
 @Observable
 final class WriteModel {
     enum Status: Equatable {
         case idle
         case checking
-        case correct(recognized: String?)
-        case wrong(recognized: String?)
-        case unreadable
+        case correct
+        case wrong(looksLike: String?)
         case guide(title: String, message: String)
     }
 
@@ -30,7 +30,7 @@ final class WriteModel {
         if status != .checking, !isCorrect { status = .idle }
     }
 
-    var isCorrect: Bool { if case .correct = status { return true } else { return false } }
+    var isCorrect: Bool { status == .correct }
 
     func check(kana: KanaCharacter, canvasSize: CGSize, strictness: String, completion: @escaping (Bool) -> Void) {
         guard canvasSize.width > 0, hasInk, status != .checking else { return }
@@ -47,35 +47,17 @@ final class WriteModel {
         }
         status = .checking
         attempts += 1
-        let image = Self.renderForRecognition(drawing, size: canvasSize)
-        RecognitionService.checkDrawing(image: image, currentKana: kana.kana) { [weak self] result in
-            DispatchQueue.main.async {
-                guard let self else { return }
-                switch result {
-                case .success(let outcome):
-                    self.status = outcome.isCorrect ? .correct(recognized: outcome.recognizedString) : .wrong(recognized: outcome.recognizedString)
-                    Haptics.play(outcome.isCorrect ? .success : .error)
-                    completion(outcome.isCorrect)
-                case .failure:
-                    self.status = .unreadable
-                    Haptics.play(.warning)
-                }
-            }
+        let strokes = StrokeOrder.points(of: drawing)
+        let lenient = strictness != "Normal"
+        Task { [weak self] in
+            let outcome = await Task.detached(priority: .userInitiated) {
+                StrokeOrder.matcher.evaluate(strokes, target: kana.kana, lenient: lenient)
+            }.value
+            guard let self, self.status == .checking else { return }
+            self.status = outcome.isMatch ? .correct : .wrong(looksLike: outcome.closest == kana.kana ? nil : outcome.closest)
+            Haptics.play(outcome.isMatch ? .success : .error)
+            completion(outcome.isMatch)
         }
-    }
-
-    /// Dark ink on white, whatever the system appearance, so Vision always sees the same thing.
-    static func renderForRecognition(_ drawing: PKDrawing, size: CGSize) -> UIImage {
-        var image = UIImage()
-        UITraitCollection(userInterfaceStyle: .light).performAsCurrent {
-            let ink = drawing.image(from: CGRect(origin: .zero, size: size), scale: 1)
-            image = UIGraphicsImageRenderer(size: size).image { context in
-                UIColor.white.setFill()
-                context.fill(CGRect(origin: .zero, size: size))
-                ink.draw(in: CGRect(origin: .zero, size: size))
-            }
-        }
-        return image
     }
 }
 
@@ -168,7 +150,7 @@ struct WriteStepView: View {
     private var borderColor: Color {
         switch model.status {
         case .correct: D.Colors.success
-        case .wrong, .unreadable: D.Colors.warning
+        case .wrong: D.Colors.warning
         default: D.Colors.separator
         }
     }
@@ -198,10 +180,10 @@ struct WriteStepView: View {
                     Label("Nice writing!", systemImage: "checkmark.circle.fill").foregroundStyle(D.Colors.success)
                     if let tip = model.strokeTip { Text(tip).foregroundStyle(D.Colors.labelSecondary) }
                 }
-            case .wrong(let recognized):
+            case .wrong(let looksLike):
                 VStack(spacing: 2) {
-                    if let recognized, !recognized.isEmpty {
-                        Text("That looked like \(recognized).").foregroundStyle(D.Colors.warning)
+                    if let looksLike {
+                        Text("That looked like \(looksLike).").foregroundStyle(D.Colors.warning)
                     } else {
                         Text("Almost — not quite readable yet.").foregroundStyle(D.Colors.warning)
                     }
@@ -211,8 +193,6 @@ struct WriteStepView: View {
                         Text("Try again, a little slower.").foregroundStyle(D.Colors.labelSecondary)
                     }
                 }
-            case .unreadable:
-                Text("Couldn't read that one. Try bigger, clearer strokes.").foregroundStyle(D.Colors.warning)
             case .guide(let title, let message):
                 VStack(spacing: 2) {
                     Text(title).foregroundStyle(D.Colors.warning)

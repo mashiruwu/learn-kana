@@ -13,6 +13,8 @@ struct LearnKanaApp: App {
             RootView()
                 .fontDesign(.rounded)
                 .tint(LingraphDesign.Colors.primary)
+                // Short screens stay still; only content that doesn't fit scrolls.
+                .scrollBounceBehavior(.basedOnSize)
         }
     }
 }
