@@ -28,26 +28,70 @@ struct StreakFlame: View {
     }
 }
 
-/// The hero on Today: stacked back cards in the four tints, a big kana, and Nori.
-struct TodayArtwork: View {
-    let glyph: String
-    var mood: NoriMascot.Mood = .greeting
+/// Seigaiha, the traditional Japanese wave pattern, as a quiet background texture.
+struct SeigaihaPattern: View {
+    var radius: CGFloat = 26
 
     var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: D.Radius.largeTile, style: .continuous).fill(D.Illustration.mint)
-                .frame(width: 92, height: 110).rotationEffect(.degrees(-12)).offset(x: -34, y: 6)
-            RoundedRectangle(cornerRadius: D.Radius.largeTile, style: .continuous).fill(D.Illustration.sakura)
-                .frame(width: 92, height: 110).rotationEffect(.degrees(10)).offset(x: 30, y: 2)
-            RoundedRectangle(cornerRadius: D.Radius.largeTile, style: .continuous).fill(D.Colors.surface)
-                .frame(width: 96, height: 116)
-                .overlay(Text(verbatim: glyph).font(.system(size: 60, weight: .medium, design: .rounded)).foregroundStyle(D.Colors.label))
-                .lingraphElevation()
-            NoriMascot(mood: mood, animated: false).frame(width: 74, height: 74).offset(x: 62, y: 44)
+        Canvas { context, size in
+            let rowHeight = radius / 2
+            for row in 0...Int(size.height / rowHeight) + 2 {
+                let shift = row.isMultiple(of: 2) ? 0 : radius
+                for column in -1...Int(size.width / (radius * 2)) + 1 {
+                    let center = CGPoint(x: CGFloat(column) * radius * 2 + shift, y: CGFloat(row) * rowHeight + rowHeight)
+                    // Each wave shows only above the two in front of it.
+                    var wave = context
+                    wave.clip(to: Path(CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: rowHeight)))
+                    for ring in [1.0, 0.66] {
+                        let r = radius * ring - 1
+                        wave.stroke(Path(ellipseIn: CGRect(x: center.x - r, y: center.y - r, width: r * 2, height: r * 2)),
+                                    with: .color(D.Colors.surface.opacity(0.6)), lineWidth: 1.5)
+                    }
+                }
+            }
         }
-        .frame(width: 180, height: 150)
+        .accessibilityHidden(true)
+        .allowsHitTesting(false)
+    }
+}
+
+/// The hero on Today: Nori between today's kana, over soft waves.
+struct TodayArtwork: View {
+    let glyphs: [String]
+    var mood: NoriMascot.Mood = .greeting
+
+    private let tints = [D.Illustration.sakura, D.Illustration.butter, D.Illustration.mint]
+    /// Position (fractions), size and tilt of each card.
+    private let slots: [(x: CGFloat, y: CGFloat, size: CGFloat, tilt: Double)] = [(0.17, 0.5, 72, -9), (0.82, 0.38, 60, 8), (0.66, 0.76, 42, -6)]
+
+    var body: some View {
+        GeometryReader { geo in
+            ZStack {
+                SeigaihaPattern()
+                ForEach(Array(glyphs.prefix(3).enumerated()), id: \.offset) { index, glyph in
+                    let slot = slots[index]
+                    Text(verbatim: glyph)
+                        .font(.system(size: slot.size * 0.56, weight: .bold, design: .rounded))
+                        .minimumScaleFactor(0.5)
+                        .foregroundStyle(D.Colors.label)
+                        .frame(width: slot.size, height: slot.size)
+                        .background(tints[index], in: RoundedRectangle(cornerRadius: slot.size * 0.26, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: slot.size * 0.26, style: .continuous).stroke(D.Colors.surface, lineWidth: 3))
+                        .rotationEffect(.degrees(slot.tilt))
+                        .position(x: geo.size.width * slot.x, y: geo.size.height * slot.y)
+                }
+                NoriMascot(mood: mood)
+                    .frame(width: nori(in: geo.size), height: nori(in: geo.size))
+                    .position(x: geo.size.width * 0.46, y: geo.size.height * 0.54)
+            }
+        }
+        .background(D.Illustration.lavender)
+        .clipped()
         .accessibilityHidden(true)
     }
+
+    /// Tall scenes are limited by width, so Nori never covers the cards.
+    private func nori(in size: CGSize) -> CGFloat { min(size.height * 0.95, size.width * 0.44) }
 }
 
 /// One stop on the learning path.
@@ -74,6 +118,7 @@ struct PathStop: View {
                 Text(verbatim: preview).font(D.Typography.subheadline).foregroundStyle(D.Colors.labelSecondary)
             }
             Spacer(minLength: 0)
+            if state == .current { NoriMascot(mood: .greeting, animated: false).frame(width: 48, height: 48) }
         }
         .accessibilityElement(children: .combine)
         .accessibilityValue(stateLabel)

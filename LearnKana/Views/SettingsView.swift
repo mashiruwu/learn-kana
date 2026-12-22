@@ -17,6 +17,20 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
+                    HStack(spacing: D.Spacing.large) {
+                        VStack(alignment: .leading, spacing: D.Spacing.xSmall) {
+                            Text(verbatim: "Lingraph").font(D.Typography.screenTitle).foregroundStyle(D.Colors.label)
+                            Text("Let's learn to read, hear and write Japanese kana — a few minutes a day.")
+                                .font(D.Typography.subheadline).foregroundStyle(D.Colors.labelSecondary)
+                        }
+                        Spacer(minLength: 0)
+                        NoriMascot(mood: .greeting).frame(width: 92, height: 92)
+                    }
+                    .listRowBackground(ZStack { D.Illustration.lavender; SeigaihaPattern() })
+                    .accessibilityElement(children: .combine)
+                }
+
+                Section {
                     Picker("Start with", selection: $preferredRaw) {
                         ForEach(KanaScript.allCases) { Text($0.title).tag($0.rawValue) }
                     }

@@ -82,31 +82,43 @@ struct TodayView: View {
             }
             .surfaceCard(radius: D.Radius.largeTile)
         } else {
-            VStack(alignment: .leading, spacing: D.Spacing.large) {
-                HStack(alignment: .top) {
-                    VStack(alignment: .leading, spacing: D.Spacing.small) {
-                        Text(store.hasStarted ? "Today's session" : "Your first lesson")
-                            .font(D.Typography.screenTitle).foregroundStyle(D.Colors.label)
-                        VStack(alignment: .leading, spacing: D.Spacing.xSmall) {
-                            if !plan.reviewKana.isEmpty {
-                                Label("\(plan.reviewKana.count) reviews", systemImage: "arrow.triangle.2.circlepath")
-                            }
-                            if !plan.newKana.isEmpty {
-                                Label("\(plan.newKana.count) new kana", systemImage: "sparkles")
-                            }
-                            Label("About \(max(1, plan.steps.count * 12 / 60)) min", systemImage: "clock")
-                        }
-                        .font(D.Typography.subheadline.weight(.semibold))
-                        .foregroundStyle(D.Colors.labelSecondary)
+            let glyphs = (plan.newKana + plan.reviewKana).map(\.kana)
+            VStack(alignment: .leading, spacing: 0) {
+                TodayArtwork(glyphs: glyphs.isEmpty ? [preferred.sample] : glyphs).frame(height: 148)
+                VStack(alignment: .leading, spacing: D.Spacing.medium) {
+                    Text(store.hasStarted ? "Today's session" : "Your first lesson")
+                        .font(D.Typography.screenTitle).foregroundStyle(D.Colors.label)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: D.Spacing.medium) { planFacts(plan) }
+                        VStack(alignment: .leading, spacing: D.Spacing.xSmall) { planFacts(plan) }
                     }
-                    Spacer(minLength: 0)
-                    TodayArtwork(glyph: plan.newKana.first?.kana ?? plan.reviewKana.first?.kana ?? preferred.sample)
-                        .scaleEffect(0.8).frame(width: 140, height: 120)
+                    .font(D.Typography.footnote.weight(.semibold))
+                    .foregroundStyle(D.Colors.labelSecondary)
+                    Button(store.hasStarted ? "Start session" : "Start learning") { launch = SessionLaunch(plan: plan) }
+                        .buttonStyle(PrimaryButtonStyle())
+                        .padding(.top, D.Spacing.xSmall)
                 }
-                Button(store.hasStarted ? "Start session" : "Start learning") { launch = SessionLaunch(plan: plan) }
-                    .buttonStyle(PrimaryButtonStyle())
+                .padding(D.Spacing.xLarge)
             }
-            .surfaceCard(padding: D.Spacing.xLarge, radius: D.Radius.largeTile)
+            .background(D.Colors.surface)
+            .clipShape(RoundedRectangle(cornerRadius: D.Radius.largeTile, style: .continuous))
+            .lingraphElevation()
+        }
+    }
+
+    @ViewBuilder private func planFacts(_ plan: SessionPlan) -> some View {
+        Group {
+            if !plan.reviewKana.isEmpty { fact("\(plan.reviewKana.count) reviews", "arrow.triangle.2.circlepath") }
+            if !plan.newKana.isEmpty { fact("\(plan.newKana.count) new kana", "sparkles") }
+            fact("About \(max(1, plan.steps.count * 12 / 60)) min", "clock")
+        }
+        .lineLimit(1)
+    }
+
+    private func fact(_ text: LocalizedStringKey, _ icon: String) -> some View {
+        HStack(spacing: D.Spacing.xSmall) {
+            Image(systemName: icon).foregroundStyle(D.Colors.primary).accessibilityHidden(true)
+            Text(text)
         }
     }
 
