@@ -200,7 +200,7 @@ struct Artwork: View {
             CheckBadge().offset(x: -110, y: 268)
             NoriMascot(mood: .thinking, animated: false).frame(width: 170, height: 170).offset(y: 166)
         case "chart":
-            Chip(text: c.learned).rotationEffect(.degrees(-7)).offset(x: -142, y: 214)
+            Chip(text: c.learned).rotationEffect(.degrees(-7)).offset(x: -130, y: 214)
             KanaTile(kana: "ア", caption: "a", tint: .mint).rotationEffect(.degrees(8)).offset(x: 156, y: 196)
             NoriMascot(mood: .celebrating, animated: false).frame(width: 170, height: 170).offset(y: 166)
         case "today-dark":
