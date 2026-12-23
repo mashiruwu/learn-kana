@@ -18,7 +18,7 @@ struct SessionView: View {
                     .transition(.opacity)
             } else if let step = model.current {
                 VStack(spacing: D.Spacing.large) {
-                    topBar
+                    topBar.dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     content(for: step)
                         .id("\(model.index)-\(step.id)")
                         .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
@@ -51,12 +51,16 @@ struct SessionView: View {
             IntroStepView(kana: kana, onContinue: model.finishIntro)
         case .recognize(let kana, let options):
             ChoiceStepView(model: model, prompt: .glyph(kana), options: options.map { ($0, $0) })
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         case .listen(let kana, let options):
             ChoiceStepView(model: model, prompt: .sound(kana), options: options.map { ($0.kana, $0.kana) })
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         case .write(let kana, let trace):
             WriteStepView(kana: kana, trace: trace,
                           onResult: { correct, hint in model.writingResult(correct: correct, usedHint: hint) },
                           onSkip: model.skip, onContinue: model.next)
+                // The canvas needs the room: past this size it would be too small to write in.
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         }
     }
 
@@ -81,7 +85,7 @@ struct IntroStepView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: D.Spacing.large) {
-                Text("New kana").font(D.Typography.sectionCaption).textCase(.uppercase).foregroundStyle(D.Colors.primary)
+                Text("A new kana").font(D.Typography.sectionCaption).textCase(.uppercase).foregroundStyle(D.Colors.primary)
                 KanaHeroCard(kana: kana)
                 KanaFactsCard(kana: kana)
             }
@@ -196,7 +200,7 @@ struct ChoiceStepView: View {
     var body: some View {
         VStack(spacing: D.Spacing.large) {
             promptView
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: D.Spacing.medium), count: typeSize.isAccessibilitySize ? 1 : 2),
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: D.Spacing.medium), count: 2),
                       spacing: D.Spacing.medium) {
                 ForEach(Array(options.enumerated()), id: \.element.0) { index, option in
                     optionButton(value: option.0, label: option.1).entrance(index)
@@ -249,9 +253,11 @@ struct ChoiceStepView: View {
         ZStack(alignment: .bottomTrailing) {
             D.Illustration.tint(for: kana.id, large: true)
             SeigaihaPattern()
-            NoriMascot(mood: model.feedback == .correct ? .celebrating : model.isAnswered ? .greeting : .thinking)
-                .frame(width: 96, height: 96)
-                .padding(D.Spacing.small)
+            if !typeSize.isAccessibilitySize {
+                NoriMascot(mood: model.feedback == .correct ? .celebrating : model.isAnswered ? .greeting : .thinking)
+                    .frame(width: 96, height: 96)
+                    .padding(D.Spacing.small)
+            }
         }
         .clipShape(RoundedRectangle(cornerRadius: D.Radius.card, style: .continuous))
     }
@@ -355,7 +361,9 @@ struct CompletionView: View {
     }
 
     private var subtitle: String {
-        model.accuracy >= 60
+        // Free practice counts for the streak but leaves the review schedule alone.
+        guard case .daily = model.kind else { return String(localized: "Practice as much as you like. It counts for your streak.") }
+        return model.accuracy >= 60
             ? String(localized: "Your reviews are scheduled. See you tomorrow!")
             : String(localized: "The tricky ones will come back sooner, so they stick.")
     }

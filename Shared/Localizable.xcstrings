@@ -1557,38 +1557,6 @@
         }
       }
     },
-    "Mnemonics and example words written for Lingraph. Pronunciation uses Apple's built-in Japanese voice.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mnemotecnias y palabras de ejemplo escritas para Lingraph. La pronunciación usa la voz japonesa integrada de Apple."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mnemônicos e palavras de exemplo escritos para o Lingraph. A pronúncia usa a voz japonesa integrada da Apple."
-          }
-        }
-      }
-    },
-    "Native Japanese pronunciation, even offline.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pronunciación japonesa nativa, incluso sin conexión."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pronúncia japonesa nativa, até sem internet."
-          }
-        }
-      }
-    },
     "New": {
       "localizations": {
         "es": {
@@ -2565,22 +2533,6 @@
         }
       }
     },
-    "Unlocks after 4 kana": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se activa tras 4 kana"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Libera após 4 kana"
-          }
-        }
-      }
-    },
     "Use more of the box so the character reaches the guide area.": {
       "localizations": {
         "es": {
@@ -2961,6 +2913,118 @@
           "stringUnit": {
             "state": "translated",
             "value": "Datos de trazos: KanjiVG (CC BY-SA 3.0)"
+          }
+        }
+      }
+    },
+    "Clear Japanese pronunciation, even offline.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronunciación japonesa clara, incluso sin conexión."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronúncia japonesa clara, mesmo sem internet."
+          }
+        }
+      }
+    },
+    "Mnemonics and example words written for Learn Kana. Pronunciation uses Apple's built-in Japanese voice.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mnemotecnias y palabras de ejemplo escritas para Learn Kana. La pronunciación usa la voz japonesa integrada de Apple."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mnemônicos e palavras de exemplo escritos para o Learn Kana. A pronúncia usa a voz japonesa integrada da Apple."
+          }
+        }
+      }
+    },
+    "More after 4 kana": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más tras 4 kana"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais após 4 kana"
+          }
+        }
+      }
+    },
+    "Practice as much as you like. It counts for your streak.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practica cuanto quieras. Cuenta para tu racha."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pratique o quanto quiser. Conta para a sua sequência."
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intentar de nuevo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentar de novo"
+          }
+        }
+      }
+    },
+    "Undo last stroke": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deshacer el último trazo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desfazer último traço"
+          }
+        }
+      }
+    },
+    "A new kana": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kana nuevo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kana novo"
           }
         }
       }

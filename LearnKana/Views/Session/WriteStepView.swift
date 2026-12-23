@@ -30,7 +30,25 @@ final class WriteModel {
         if status != .checking, !isCorrect { status = .idle }
     }
 
+    func undo() {
+        guard !drawing.strokes.isEmpty, status != .checking, !isCorrect else { return }
+        drawing = PKDrawing(strokes: drawing.strokes.dropLast())
+    }
+
+    /// Any change to the ink answers the last message, so it goes back to a neutral state.
+    func inkChanged() {
+        if needsRetry { status = .idle; strokeTip = nil }
+    }
+
     var isCorrect: Bool { status == .correct }
+
+    /// The last check asked for another try.
+    var needsRetry: Bool {
+        switch status {
+        case .wrong, .guide: true
+        default: false
+        }
+    }
 
     func check(kana: KanaCharacter, canvasSize: CGSize, strictness: String, completion: @escaping (Bool) -> Void) {
         guard canvasSize.width > 0, hasInk, status != .checking else { return }
@@ -84,6 +102,7 @@ struct WriteStepView: View {
             controls
         }
         .onChange(of: kana) { model = WriteModel() }
+        .onChange(of: model.drawing) { model.inkChanged() }
     }
 
     private var prompt: some View {
@@ -213,14 +232,19 @@ struct WriteStepView: View {
         } else {
             VStack(spacing: D.Spacing.small) {
                 HStack(spacing: D.Spacing.medium) {
-                    IconButton(systemImage: "arrow.counterclockwise", label: "Clear drawing") { model.clear() }
-                        .disabled(!model.hasInk)
+                    IconButton(systemImage: "arrow.uturn.backward", label: "Undo last stroke") { model.undo() }
+                        .disabled(!model.hasInk || model.status == .checking)
+                        .opacity(model.hasInk ? 1 : 0.4)
+                    IconButton(systemImage: "trash", label: "Clear drawing") { model.clear() }
+                        .disabled(!model.hasInk || model.status == .checking)
+                        .opacity(model.hasInk ? 1 : 0.4)
                     Button {
+                        if model.needsRetry { model.clear(); return }
                         model.check(kana: kana, canvasSize: canvasSize, strictness: strictness) { correct in
                             onResult(correct, model.showHint)
                         }
                     } label: {
-                        Text("Check")
+                        Text(model.needsRetry ? "Try again" : "Check")
                     }
                     .buttonStyle(PrimaryButtonStyle())
                     .disabled(!model.hasInk || model.status == .checking)

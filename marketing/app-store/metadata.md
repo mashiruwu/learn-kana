@@ -1,17 +1,19 @@
-# Lingraph — Learn Kana 2.0
+# Learn Kana 2.0
 
 Store copy for the current on-device learning experience. The present build has no subscription or in-app purchase. A possible one-time upgrade from the research plan needs a product decision and an App Store Connect product before it can be advertised.
 
+**Why this name (22/12/2026):** the leaders all say what they do ("Kana - Hiragana and Katakana", "Write It! Japanese", "MARU: Learn Japanese Hiragana"). No app in the US or Brazil store combined "Learn Kana" with writing. The Home Screen name is "Learn Kana". The app has never been published, so the "What's new" texts are only needed from the second version on. The name is only reserved once the App Store Connect record exists.
+
 ## English (US)
 
-- **Name:** Lingraph: Hiragana & Katakana
-- **Subtitle:** Write Hiragana & Katakana
-- **Keywords:** japanese,handwriting,alphabet,stroke,order,practice,quiz,flashcard,pencil,drill,nihongo,romaji
+- **Name:** Learn Kana: Write Japanese
+- **Subtitle:** Hiragana & Katakana by hand
+- **Keywords:** handwriting,alphabet,stroke,order,practice,trace,quiz,flashcard,pencil,drill,nihongo,romaji,chart
 
-Learn the Japanese syllabaries one small lesson at a time. Lingraph combines handwriting, pronunciation and spaced repetition to help you remember hiragana and katakana.
+Learn to read and write hiragana and katakana, one small lesson at a time. Learn Kana combines handwriting, pronunciation and spaced repetition to help you remember every character.
 
 - Learn 208 kana, including voiced sounds and combinations.
-- Follow numbered, animated strokes and write on a PencilKit canvas.
+- Follow numbered, animated strokes, write with your finger or Apple Pencil and get instant feedback.
 - Practice Japanese pronunciation with your device's Japanese voice.
 - Explore mnemonic cards and example words for the basic kana.
 - Review characters right before you forget them, and practice look-alikes, listening and writing.
@@ -23,14 +25,14 @@ No ads, no account. Study progress and handwriting stay on your device. You may 
 
 ## Português (Brasil)
 
-- **Nome:** Lingraph: Hiragana e Katakana
-- **Subtítulo:** Aprenda a escrever japonês
-- **Palavras-chave:** kana,alfabeto,escrita,caligrafia,letras,silabario,tracos,ordem,treino,quiz,iniciante,nihongo
+- **Nome:** Learn Kana: Escrever Japonês
+- **Subtítulo:** Hiragana e Katakana à mão
+- **Palavras-chave:** aprender,alfabeto,escrita,caligrafia,letras,silabario,tracos,ordem,treino,quiz,iniciante,nihongo
 
-Aprenda os silabários japoneses em pequenas lições. Lingraph combina escrita à mão, pronúncia e repetição espaçada para ajudar você a memorizar hiragana e katakana.
+Aprenda a ler e escrever hiragana e katakana em pequenas lições. O Learn Kana combina escrita à mão, pronúncia e repetição espaçada para ajudar você a memorizar cada caractere.
 
 - Aprenda 208 kana, incluindo sons modificados e combinações.
-- Siga traços numerados e animados e pratique a escrita com PencilKit.
+- Siga traços numerados e animados, escreva com o dedo ou Apple Pencil e veja a correção na hora.
 - Ouça a pronúncia japonesa com a voz do sistema do seu aparelho.
 - Explore cartões de mnemônicos e palavras de exemplo dos kana básicos.
 - Revise caracteres antes de esquecê-los e pratique os parecidos, a escuta e a escrita.
@@ -42,14 +44,14 @@ Sem anúncios e sem conta. Seu progresso e sua escrita ficam no aparelho. Pode s
 
 ## Español
 
-- **Nombre:** Lingraph: Hiragana y Katakana
-- **Subtítulo:** Aprende a escribir japonés
-- **Palabras clave:** kana,alfabeto,escritura,caligrafia,letras,silabario,trazos,orden,practica,quiz,principiante,nihongo
+- **Nombre:** Learn Kana: Escribe Japonés
+- **Subtítulo:** Hiragana y Katakana a mano
+- **Palabras clave:** aprender,alfabeto,escritura,caligrafia,letras,silabario,trazos,orden,practica,principiante,nihongo
 
-Aprende los silabarios japoneses en pequeñas lecciones. Lingraph combina escritura a mano, pronunciación y repetición espaciada para ayudarte a recordar hiragana y katakana.
+Aprende a leer y escribir hiragana y katakana en pequeñas lecciones. Learn Kana combina escritura a mano, pronunciación y repetición espaciada para ayudarte a recordar cada carácter.
 
 - Aprende 208 kana, incluidos los sonidos modificados y las combinaciones.
-- Sigue trazos numerados y animados y practica la escritura con PencilKit.
+- Sigue trazos numerados y animados, escribe con el dedo o Apple Pencil y recibe la corrección al instante.
 - Escucha la pronunciación japonesa con la voz del sistema de tu dispositivo.
 - Explora tarjetas mnemotécnicas y palabras de ejemplo de los kana básicos.
 - Repasa los caracteres antes de olvidarlos y practica los que se parecen, la escucha y la escritura.
@@ -61,4 +63,4 @@ Sin anuncios ni cuenta. Tu progreso y tu escritura se quedan en tu dispositivo. 
 
 ## Screenshots
 
-Six 1320 × 2868 images per language: Today, mnemonic card, stroke-order tracing, look-alike quiz, kana chart, reviews in dark mode. Capture and compose using the scripts in this directory.
+Six 1320 × 2868 images per language: stroke-order tracing first (the name promises writing), Today, mnemonic card, look-alike quiz, kana chart, reviews in dark mode. Capture and compose using the scripts in this directory.

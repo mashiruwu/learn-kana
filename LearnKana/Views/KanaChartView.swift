@@ -6,6 +6,7 @@ struct KanaChartView: View {
     @Binding var launch: SessionLaunch?
     @State private var script: KanaScript = .hiragana
     @State private var selected: KanaCharacter?
+    @Environment(\.dynamicTypeSize) private var typeSize
     @AppStorage(Settings.showRomajiHints) private var showRomaji = true
     private let store = ProgressStore.shared
 
@@ -36,7 +37,9 @@ struct KanaChartView: View {
         let learned = store.learnedCount(in: all)
         let mastered = store.masteredCount(in: all)
         return HStack(spacing: D.Spacing.medium) {
-            NoriMascot(mood: learned == all.count ? .celebrating : .greeting).frame(width: 72, height: 72)
+            if !typeSize.isAccessibilitySize {
+                NoriMascot(mood: learned == all.count ? .celebrating : .greeting).frame(width: 72, height: 72)
+            }
             VStack(alignment: .leading, spacing: D.Spacing.small) {
                 Text("\(learned) of \(all.count) learned").font(D.Typography.headline).foregroundStyle(D.Colors.label)
                 ProgressBar(value: Double(learned) / Double(all.count))

@@ -12,6 +12,7 @@ struct SettingsView: View {
     @AppStorage(Settings.strictness) private var strictness = "Easy"
     @AppStorage(Settings.haptics) private var haptics = true
     @State private var confirmReset = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         NavigationStack {
@@ -19,12 +20,12 @@ struct SettingsView: View {
                 Section {
                     HStack(spacing: D.Spacing.large) {
                         VStack(alignment: .leading, spacing: D.Spacing.xSmall) {
-                            Text(verbatim: "Lingraph").font(D.Typography.screenTitle).foregroundStyle(D.Colors.label)
+                            Text(verbatim: "Learn Kana").font(D.Typography.screenTitle).foregroundStyle(D.Colors.label)
                             Text("Let's learn to read, hear and write Japanese kana — a few minutes a day.")
                                 .font(D.Typography.subheadline).foregroundStyle(D.Colors.labelSecondary)
                         }
                         Spacer(minLength: 0)
-                        NoriMascot(mood: .greeting).frame(width: 92, height: 92)
+                        if !typeSize.isAccessibilitySize { NoriMascot(mood: .greeting).frame(width: 92, height: 92) }
                     }
                     .listRowBackground(ZStack { D.Illustration.lavender; SeigaihaPattern() })
                     .accessibilityElement(children: .combine)
@@ -79,7 +80,7 @@ struct SettingsView: View {
                 Section("About") {
                     LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–")
                     Link("Stroke-order data: KanjiVG (CC BY-SA 3.0)", destination: URL(string: "https://kanjivg.tagaini.net/")!)
-                    Text("Mnemonics and example words written for Lingraph. Pronunciation uses Apple's built-in Japanese voice.")
+                    Text("Mnemonics and example words written for Learn Kana. Pronunciation uses Apple's built-in Japanese voice.")
                         .font(D.Typography.footnote).foregroundStyle(D.Colors.labelSecondary)
                 }
             }
