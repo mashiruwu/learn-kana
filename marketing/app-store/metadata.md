@@ -63,4 +63,4 @@ Sin anuncios ni cuenta. Tu progreso y tu escritura se quedan en tu dispositivo. 
 
 ## Screenshots
 
-Six 1320 × 2868 images per language: stroke-order tracing first (the name promises writing), Today, mnemonic card, look-alike quiz, kana chart, reviews in dark mode. Capture and compose using the scripts in this directory.
+Six images per language for iPhone (`screenshots`, 1320 × 2868) and iPad (`screenshots-ipad`, 2064 × 2752): stroke-order tracing first (the name promises writing), Today, mnemonic card, look-alike quiz, kana chart, reviews in dark mode. Capture and compose using the scripts in this directory.

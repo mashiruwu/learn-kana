@@ -10,6 +10,7 @@ struct SessionLaunch: Identifiable {
 }
 
 struct TodayView: View {
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @Binding var launch: SessionLaunch?
     @State private var detailKana: KanaCharacter?
     @AppStorage(Settings.preferredScript) private var preferredRaw = KanaScript.hiragana.rawValue
@@ -155,7 +156,7 @@ struct TodayView: View {
         let enabled = pool.count >= 4
         return VStack(alignment: .leading, spacing: D.Spacing.small) {
             SectionHeader(title: "Free practice", trailing: enabled ? nil : "More after 4 kana")
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: D.Spacing.medium)], spacing: D.Spacing.medium) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: sizeClass == .regular ? 240 : 150), spacing: D.Spacing.medium)], spacing: D.Spacing.medium) {
                 practiceTile(.recognize, title: "Read", icon: "eye.fill", tint: D.Illustration.lavender, enabled: enabled)
                 practiceTile(.listen, title: "Listen", icon: "ear.fill", tint: D.Illustration.mint, enabled: enabled)
                 practiceTile(.write, title: "Write", icon: "pencil.tip", tint: D.Illustration.sakura, enabled: true)

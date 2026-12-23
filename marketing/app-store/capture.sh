@@ -15,7 +15,7 @@ wait_and_shoot() { # waits until the app has drawn something, then saves the scr
   for _ in $(seq 1 30); do
     sleep 1
     xcrun simctl io "$sim" screenshot "$file" >/dev/null 2>&1
-    python3 -c "import sys;from PIL import Image;im=Image.open(sys.argv[1]).convert('L');w,h=im.size;im=im.crop((0,h//4,w,h*3//4)).resize((40,40));sys.exit(0 if len(set(im.getdata()))>25 else 1)" "$file" && { sleep 2.5; xcrun simctl io "$sim" screenshot "$file" >/dev/null 2>&1; return; }
+    python3 -c "import sys;from PIL import Image;im=Image.open(sys.argv[1]).convert('L');w,h=im.size;im=im.crop((0,h//4,w,h*3//4)).resize((40,40));sys.exit(0 if len(set(im.getdata()))>25 else 1)" "$file" && { sleep 4; xcrun simctl io "$sim" screenshot "$file" >/dev/null 2>&1; return; }
   done
   echo "blank: $file" >&2
 }

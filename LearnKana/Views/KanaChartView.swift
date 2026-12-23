@@ -3,6 +3,7 @@ import SwiftUI
 private typealias D = LingraphDesign
 
 struct KanaChartView: View {
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @Binding var launch: SessionLaunch?
     @State private var script: KanaScript = .hiragana
     @State private var selected: KanaCharacter?
@@ -28,6 +29,7 @@ struct KanaChartView: View {
             }
             .background(D.Colors.background)
             .navigationTitle("Kana")
+            .navigationBarTitleDisplayMode(sizeClass == .regular ? .inline : .automatic)
             .sheet(item: $selected) { KanaDetailView(kana: $0, launch: $launch) }
         }
     }
