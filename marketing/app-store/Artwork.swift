@@ -147,9 +147,9 @@ struct Theme {
     let background: Color, left: Color, right: Color
     var title = Color.ink
     static let shots: [(name: String, theme: Theme)] = [
-        ("today", Theme(background: .brand, left: .brandLight, right: .sakura, title: .white)),
+        ("trace", Theme(background: .brand, left: .brandLight, right: .sakura, title: .white)),
+        ("today", Theme(background: .lavender, left: .sakuraDeep, right: .mint)),
         ("intro", Theme(background: .sakura, left: .sakuraDeep, right: .lavender)),
-        ("trace", Theme(background: .lavender, left: .sakuraDeep, right: .mint)),
         ("quiz", Theme(background: .mint, left: .mintDeep, right: .butter)),
         ("chart", Theme(background: .butter, left: .butterDeep, right: .mint)),
         ("today-dark", Theme(background: .night, left: .nightCard, right: .brand, title: .white)),
@@ -193,14 +193,14 @@ struct Artwork: View {
         case "trace":
             KanaTile(kana: "ね", caption: "1 · 2", tint: .mint).rotationEffect(.degrees(-9)).offset(x: -154, y: 200)
             CheckBadge().offset(x: 157, y: 220)
-            NoriMascot(mood: .thinking, animated: false).frame(width: 170, height: 170).offset(y: 166)
+            NoriMascot(mood: .greeting, animated: false).frame(width: 170, height: 170).offset(y: 166)
         case "quiz":
             KanaTile(kana: "ぬ", caption: c.correct, tint: .sakura).rotationEffect(.degrees(-9)).offset(x: -154, y: 196)
             KanaTile(kana: "め", caption: "me", tint: .lavender).rotationEffect(.degrees(8)).offset(x: 156, y: 200)
             CheckBadge().offset(x: -110, y: 268)
             NoriMascot(mood: .thinking, animated: false).frame(width: 170, height: 170).offset(y: 166)
         case "chart":
-            Chip(text: c.learned).rotationEffect(.degrees(-7)).offset(x: -142, y: 214)
+            Chip(text: c.learned).rotationEffect(.degrees(-7)).offset(x: -130, y: 214)
             KanaTile(kana: "ア", caption: "a", tint: .mint).rotationEffect(.degrees(8)).offset(x: 156, y: 196)
             NoriMascot(mood: .celebrating, animated: false).frame(width: 170, height: 170).offset(y: 166)
         case "today-dark":

@@ -89,7 +89,7 @@ struct TodayView: View {
                     Text(store.hasStarted ? "Today's session" : "Your first lesson")
                         .font(D.Typography.screenTitle).foregroundStyle(D.Colors.label)
                     ViewThatFits(in: .horizontal) {
-                        HStack(spacing: D.Spacing.medium) { planFacts(plan) }
+                        HStack(spacing: D.Spacing.medium) { planFacts(plan) }.lineLimit(1)
                         VStack(alignment: .leading, spacing: D.Spacing.xSmall) { planFacts(plan) }
                     }
                     .font(D.Typography.footnote.weight(.semibold))
@@ -112,7 +112,6 @@ struct TodayView: View {
             if !plan.newKana.isEmpty { fact("\(plan.newKana.count) new kana", "sparkles") }
             fact("About \(max(1, plan.steps.count * 12 / 60)) min", "clock")
         }
-        .lineLimit(1)
     }
 
     private func fact(_ text: LocalizedStringKey, _ icon: String) -> some View {
@@ -155,11 +154,11 @@ struct TodayView: View {
         let pool = learnedPool
         let enabled = pool.count >= 4
         return VStack(alignment: .leading, spacing: D.Spacing.small) {
-            SectionHeader(title: "Free practice", trailing: enabled ? nil : "Unlocks after 4 kana")
+            SectionHeader(title: "Free practice", trailing: enabled ? nil : "More after 4 kana")
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: D.Spacing.medium)], spacing: D.Spacing.medium) {
                 practiceTile(.recognize, title: "Read", icon: "eye.fill", tint: D.Illustration.lavender, enabled: enabled)
                 practiceTile(.listen, title: "Listen", icon: "ear.fill", tint: D.Illustration.mint, enabled: enabled)
-                practiceTile(.write, title: "Write", icon: "pencil.tip", tint: D.Illustration.sakura, enabled: enabled)
+                practiceTile(.write, title: "Write", icon: "pencil.tip", tint: D.Illustration.sakura, enabled: true)
                 practiceTile(.lookAlikes, title: "Look-alikes", icon: "square.on.square", tint: D.Illustration.softButter,
                              enabled: !QuizBuilder.confusableSet(in: pool).isEmpty)
             }
@@ -183,7 +182,10 @@ struct TodayView: View {
 
     private func startPractice(_ mode: PracticeMode) {
         var rng = SystemRandomNumberGenerator()
-        let plan = SessionPlanner.practice(mode: mode, pool: learnedPool, using: &rng)
+        let pool = learnedPool
+        let plan = mode == .write && pool.count < 4
+            ? SessionPlanner.firstTraces(script: preferred)
+            : SessionPlanner.practice(mode: mode, pool: pool, using: &rng)
         guard !plan.isEmpty else { return }
         launch = SessionLaunch(plan: plan)
     }

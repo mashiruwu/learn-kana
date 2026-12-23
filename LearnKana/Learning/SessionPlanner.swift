@@ -93,6 +93,12 @@ enum SessionPlanner {
         return SessionPlan(kind: .practice(mode), steps: steps, newKana: [], reviewKana: picked)
     }
 
+    /// Writing practice for someone who hasn't learned enough kana yet: trace the first ones of a script.
+    static func firstTraces(script: KanaScript, count: Int = 5) -> SessionPlan {
+        let picked = Array(KanaCatalog.characters(for: script, kind: .basic).prefix(count))
+        return SessionPlan(kind: .practice(.write), steps: picked.map { .write($0, trace: true) }, newKana: [], reviewKana: picked)
+    }
+
     /// Reviews rotate between reading, listening and writing so each kana is met from every side.
     static func reviewStep<R: RandomNumberGenerator>(
         for kana: KanaCharacter, rotation: Int, includeWriting: Bool, using rng: inout R

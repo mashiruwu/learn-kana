@@ -64,7 +64,7 @@ struct OnboardingView: View {
             .multilineTextAlignment(.center)
             VStack(alignment: .leading, spacing: D.Spacing.medium) {
                 feature("pencil.tip", "Write with your finger", "Your handwriting is checked right on your phone.")
-                feature("speaker.wave.2.fill", "Hear every kana", "Native Japanese pronunciation, even offline.")
+                feature("speaker.wave.2.fill", "Hear every kana", "Clear Japanese pronunciation, even offline.")
                 feature("arrow.triangle.2.circlepath", "Remember for good", "Spaced reviews bring kana back right before you'd forget.")
             }
             .surfaceCard()
