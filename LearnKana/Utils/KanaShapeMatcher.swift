@@ -27,16 +27,22 @@ struct KanaShapeMatcher {
     /// A point of ink and the unit direction it was drawn in.
     private struct Sample { let x, y, dx, dy: CGFloat }
 
-    private let glyphs: [(kana: String, samples: [Sample])]
-    private let byKana: [String: [Sample]]
-    private let inkLength: [String: CGFloat]
+    /// One accepted way of writing a kana.
+    private struct Form { let samples: [Sample]; let inkLength: CGFloat }
 
-    /// `references` maps single kana to their strokes. Small kana share a shape with the full-size ones, so they are left out.
-    init(references: [String: [[CGPoint]]]) {
+    private let glyphs: [(kana: String, forms: [Form])]
+    private let byKana: [String: [Form]]
+
+    /// Each set of `references` maps single kana to their strokes in one style. Small kana share a shape with the full-size ones, so they are left out.
+    init(references: [[String: [[CGPoint]]]]) {
         let small = Set("ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ".map(String.init))
-        let all = references.mapValues { Self.samples($0) }
+        var all: [String: [Form]] = [:]
+        for style in references {
+            for (kana, strokes) in style {
+                all[kana, default: []].append(Form(samples: Self.samples(strokes), inkLength: Self.relativeLength(strokes)))
+            }
+        }
         byKana = all
-        inkLength = references.mapValues(Self.relativeLength)
         glyphs = all.filter { !small.contains($0.key) }.sorted { $0.key < $1.key }.map { ($0.key, $0.value) }
     }
 
@@ -57,7 +63,7 @@ struct KanaShapeMatcher {
             let a = single(halves.0, target: parts[0], limit: limit, margin: margin)
             let b = single(halves.1, target: parts[1], limit: limit * Self.smallKanaSlack, margin: margin * 2, among: Self.smallSets.first { $0.contains(parts[1]) })
             if a.isMatch, b.isMatch { return Outcome(isMatch: true, closest: target) }
-            let score = Self.distance(Self.samples(halves.0), byKana[parts[0]]!) + Self.distance(Self.samples(halves.1), byKana[parts[1]]!)
+            let score = Self.nearest(Self.samples(halves.0), byKana[parts[0]]!) + Self.nearest(Self.samples(halves.1), byKana[parts[1]]!)
             if score < best { best = score; closest = (a.closest ?? "") + (b.closest ?? "") }
         }
         return Outcome(isMatch: false, closest: closest)
@@ -67,15 +73,16 @@ struct KanaShapeMatcher {
 
     private func single(_ strokes: [[CGPoint]], target: String, limit: CGFloat, margin: CGFloat, among options: Set<String>? = nil) -> Outcome {
         let ink = Self.samples(strokes)
-        guard let reference = byKana[target], let expected = inkLength[target], Self.inkRange.contains(Self.relativeLength(strokes) / expected) else {
+        let inkLength = Self.relativeLength(strokes)
+        guard let forms = byKana[target], forms.contains(where: { Self.inkRange.contains(inkLength / $0.inkLength) }) else {
             return Outcome(isMatch: false, closest: nil)
         }
-        let score = Self.distance(ink, reference)
+        let score = Self.nearest(ink, forms)
         var closest = target
         var best = score
-        let rivals = options.map { set in set.compactMap { kana in byKana[kana].map { (kana: kana, samples: $0) } } } ?? glyphs
+        let rivals = options.map { set in set.compactMap { kana in byKana[kana].map { (kana: kana, forms: $0) } } } ?? glyphs
         for rival in rivals where rival.kana != target {
-            let other = Self.distance(ink, rival.samples)
+            let other = Self.nearest(ink, rival.forms)
             if other < best { best = other; closest = rival.kana }
         }
         return Outcome(isMatch: score <= limit && score <= best + margin, closest: closest)
@@ -142,24 +149,43 @@ struct KanaShapeMatcher {
     /// extra, so a missing or added mark (は, ば, ぱ) isn't averaged away.
     private static func distance(_ a: [Sample], _ b: [Sample]) -> CGFloat {
         guard !a.isEmpty, !b.isEmpty else { return .greatestFiniteMagnitude }
-        let there = oneWay(a, b), back = oneWay(b, a)
-        return max(there, back) * 0.6 + (there + back) * 0.2
+        var there = [CGFloat](repeating: .greatestFiniteMagnitude, count: a.count)
+        var back = [CGFloat](repeating: .greatestFiniteMagnitude, count: b.count)
+        // The gap between two points is the same both ways, so one pass fills both lists.
+        a.withUnsafeBufferPointer { a in b.withUnsafeBufferPointer { b in
+            there.withUnsafeMutableBufferPointer { there in back.withUnsafeMutableBufferPointer { back in
+                var i = 0
+                while i < a.count {
+                    let p = a[i]
+                    var best = CGFloat.greatestFiniteMagnitude
+                    var j = 0
+                    while j < b.count {
+                        let q = b[j]
+                        let dx = p.x - q.x, dy = p.y - q.y
+                        // Direction matters, but which way the stroke was drawn doesn't.
+                        let turn = (p.dx * q.dy - p.dy * q.dx) * 0.14
+                        let d = dx * dx + dy * dy + turn * turn
+                        if d < best { best = d }
+                        if d < back[j] { back[j] = d }
+                        j += 1
+                    }
+                    there[i] = best
+                    i += 1
+                }
+            } }
+        } }
+        let one = summary(there), other = summary(back)
+        return max(one, other) * 0.6 + (one + other) * 0.2
     }
 
-    private static func oneWay(_ from: [Sample], _ to: [Sample]) -> CGFloat {
-        var nearest = from.map { p -> CGFloat in
-            var best = CGFloat.greatestFiniteMagnitude
-            for q in to {
-                let dx = p.x - q.x, dy = p.y - q.y
-                // Direction matters, but which way the stroke was drawn doesn't.
-                let turn = (p.dx * q.dy - p.dy * q.dx) * 0.14
-                let d = dx * dx + dy * dy + turn * turn
-                if d < best { best = d }
-            }
-            return best.squareRoot()
-        }
+    /// Distance to the closest of a kana's forms.
+    private static func nearest(_ ink: [Sample], _ forms: [Form]) -> CGFloat {
+        forms.map { distance(ink, $0.samples) }.min() ?? .greatestFiniteMagnitude
+    }
+
+    private static func summary(_ squares: [CGFloat]) -> CGFloat {
+        let nearest = squares.map { $0.squareRoot() }.sorted(by: >)
         let mean = nearest.reduce(0, +) / CGFloat(nearest.count)
-        nearest.sort(by: >)
         let tail = nearest.prefix(max(1, nearest.count / 10))
         return mean * 0.7 + tail.reduce(0, +) / CGFloat(tail.count) * 0.3
     }

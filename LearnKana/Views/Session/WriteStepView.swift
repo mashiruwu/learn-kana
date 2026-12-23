@@ -57,7 +57,7 @@ final class WriteModel {
             Haptics.play(.warning)
             return
         }
-        strokeTip = StrokeOrder.issue(drawing: drawing, reference: StrokeOrder.reference(for: kana.kana))
+        strokeTip = StrokeOrder.issue(drawing: drawing, kana: kana.kana)
         if strictness == "Normal", let strokeTip {
             status = .guide(title: String(localized: "Check the stroke order."), message: strokeTip)
             Haptics.play(.warning)
@@ -147,14 +147,6 @@ struct WriteStepView: View {
                 }
                 DrawingCanvasView(drawing: $model.drawing)
                     .clipShape(RoundedRectangle(cornerRadius: D.Radius.largeTile, style: .continuous))
-                if model.status == .checking {
-                    RoundedRectangle(cornerRadius: D.Radius.largeTile, style: .continuous).fill(D.Colors.surface.opacity(0.6))
-                    VStack(spacing: D.Spacing.small) {
-                        NoriMascot(mood: .thinking).frame(width: 80, height: 80)
-                        Text("Reading your writing…").font(D.Typography.footnote.weight(.semibold)).foregroundStyle(D.Colors.labelSecondary)
-                    }
-                    .allowsHitTesting(false)
-                }
             }
             .overlay(RoundedRectangle(cornerRadius: D.Radius.largeTile, style: .continuous)
                 .stroke(borderColor, lineWidth: model.isCorrect ? D.Border.selected : D.Border.regular))
