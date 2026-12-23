@@ -16,7 +16,7 @@ Turn on Do Not Disturb first, so no notification appears in the video.
 
 Hello, thank you for the review. Here is the information you asked for.
 
-1. Screen recording: attached. It was captured on a physical iPhone and starts with launching the app. The app has no account, no user-generated content shared with others and no paid content.
+1. Screen recording: attached. It was captured on a physical iPhone and starts with launching the app. The app has no account, no user-generated content shared with others and no paid content. The recording shows build 3, now attached to this version, which improves the writing guide.
 
 2. Purpose and audience: Learn Kana teaches people who are starting Japanese to read and write hiragana and katakana. Beginners often recognize characters but cannot write them, and forget them quickly. The app combines short lessons, stroke-order guidance, handwriting practice with instant feedback, pronunciation and spaced-repetition reviews. It is suitable for all ages.
 
