@@ -1246,17 +1246,17 @@
     }
   },
   "ワ": {
-    "word": "ワイン",
-    "wordRomaji": "wain",
+    "word": "ワニ",
+    "wordRomaji": "wani",
     "meaning": {
-      "en": "wine",
-      "pt-BR": "vinho",
-      "es": "vino"
+      "en": "crocodile",
+      "pt-BR": "jacaré",
+      "es": "cocodrilo"
     },
     "mnemonic": {
-      "en": "ワ is a wine glass tipped over: \"WA\" (ウ has a horn, フ no left leg)",
-      "pt-BR": "ワ é uma taça de vinho virada: \"WA\" (ウ tem chifre, フ não tem perna)",
-      "es": "ワ es una copa de vino volcada: \"WA\" (ウ tiene cuerno, フ no tiene pata)"
+      "en": "ワ is a cup of WAter tipped over: \"WA\" (ウ has a horn, フ no left leg)",
+      "pt-BR": "ワ é um copo de água virado: \"WA\" (ウ tem chifre, フ não tem perna)",
+      "es": "ワ es un vaso de agua volcado: \"WA\" (ウ tiene cuerno, フ no tiene pata)"
     }
   },
   "ヲ": {
