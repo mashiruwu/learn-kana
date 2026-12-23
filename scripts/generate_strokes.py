@@ -35,5 +35,5 @@ def download(character):
 
 with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
     data = dict(pool.map(download, characters))
-(ROOT / "LearnKana/Content/kana-strokes.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
+(ROOT / "LearnKana/Content/kana-strokes-brush.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
 print(f"{len(data)} kana; {sum(map(len, data.values()))} strokes")

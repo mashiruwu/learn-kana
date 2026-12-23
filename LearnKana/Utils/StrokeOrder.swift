@@ -2,31 +2,38 @@ import CoreGraphics
 import Foundation
 import PencilKit
 
-/// Offline KanjiVG references preserving the original stroke order and direction.
+/// Offline stroke references derived from KanjiVG, with its stroke order and direction.
 struct StrokeOrder {
-    private static let data: [String: [[[Double]]]] = {
-        guard let url = Bundle.main.url(forResource: "kana-strokes", withExtension: "json"),
+    /// The strokes the guide shows: they follow the letters as the app prints them.
+    private static let data = load("kana-strokes")
+    /// The same kana in brush handwriting, with its hooks and proportions. Also right, so checks accept it.
+    private static let brush = load("kana-strokes-brush")
+
+    private static func load(_ name: String) -> [String: [[CGPoint]]] {
+        guard let url = Bundle.main.url(forResource: name, withExtension: "json"),
               let bytes = try? Data(contentsOf: url),
               let decoded = try? JSONDecoder().decode([String: [[[Double]]]].self, from: bytes) else { return [:] }
-        return decoded
-    }()
+        return decoded.mapValues { strokes in
+            strokes.map { $0.filter { $0.count == 2 }.map { CGPoint(x: $0[0], y: $0[1]) } }
+        }
+    }
 
-    /// Compares drawings with these same references.
-    static let matcher = KanaShapeMatcher(references: data.mapValues { strokes in
-        strokes.map { $0.filter { $0.count == 2 }.map { CGPoint(x: $0[0], y: $0[1]) } }
-    })
+    /// Compares drawings with both forms.
+    static let matcher = KanaShapeMatcher(references: [data, brush])
 
     static func points(of drawing: PKDrawing) -> [[CGPoint]] {
         drawing.strokes.map { stroke in stroke.path.map { $0.location.applying(stroke.transform) } }
     }
 
-    static func reference(for kana: String) -> [[CGPoint]] {
+    static func reference(for kana: String) -> [[CGPoint]] { reference(for: kana, in: data) }
+
+    static func brushReference(for kana: String) -> [[CGPoint]] { reference(for: kana, in: brush) }
+
+    private static func reference(for kana: String, in data: [String: [[CGPoint]]]) -> [[CGPoint]] {
         let glyphs = Array(kana)
         return glyphs.enumerated().flatMap { index, glyph -> [[CGPoint]] in
             (data[String(glyph)] ?? []).map { stroke in
-                stroke.compactMap { coordinate in
-                    guard coordinate.count == 2 else { return nil }
-                    let p = CGPoint(x: coordinate[0], y: coordinate[1])
+                stroke.map { p in
                     guard glyphs.count > 1 else { return p }
                     // Yōon is written left to right with a smaller second kana on the same baseline.
                     let scale: CGFloat = index == 0 ? 0.52 : 0.38
@@ -37,8 +44,11 @@ struct StrokeOrder {
         }
     }
 
-    static func issue(drawing: PKDrawing, reference: [[CGPoint]]) -> String? {
-        issue(actual: points(of: drawing), reference: reference)
+    /// Nil when the strokes follow either the printed or the brush form.
+    static func issue(drawing: PKDrawing, kana: String) -> String? {
+        let actual = points(of: drawing)
+        guard let issue = issue(actual: actual, reference: reference(for: kana)) else { return nil }
+        return self.issue(actual: actual, reference: brushReference(for: kana)) == nil ? nil : issue
     }
 
     /// Compare relative starts and directions with generous handwriting tolerances.

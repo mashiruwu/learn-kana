@@ -295,7 +295,7 @@ struct MatcherTests {
     private let matcher = StrokeOrder.matcher
 
     /// A steady but human hand: slanted, uneven proportions, each stroke a little off.
-    private func handwritten(_ strokes: [[CGPoint]], wobble: CGFloat = 0.025) -> [[CGPoint]] {
+    private nonisolated func handwritten(_ strokes: [[CGPoint]], wobble: CGFloat = 0.025) -> [[CGPoint]] {
         strokes.enumerated().map { index, stroke in
             let shift: CGFloat = index.isMultiple(of: 2) ? wobble : -wobble
             return stroke.map { p in
@@ -304,13 +304,18 @@ struct MatcherTests {
         }
     }
 
-    @Test func readsEveryKana() {
-        for kana in KanaCatalog.all {
-            let reference = StrokeOrder.reference(for: kana.kana)
-            #expect(matcher.evaluate(reference, target: kana.kana, lenient: false).isMatch, "\(kana.kana) as printed")
+    /// Split by script and style so the parts run side by side.
+    @Test(arguments: KanaScript.allCases, [false, true])
+    nonisolated func readsEveryKana(script: KanaScript, brush: Bool) async {
+        let kana = await MainActor.run { KanaCatalog.all.filter { $0.script == script }.map(\.kana) }
+        let matcher = StrokeOrder.matcher
+        for kana in kana {
+            let reference = brush ? StrokeOrder.brushReference(for: kana) : StrokeOrder.reference(for: kana)
+            #expect(!reference.isEmpty && reference.count == StrokeOrder.reference(for: kana).count)
+            #expect(matcher.evaluate(reference, target: kana, lenient: false).isMatch, "\(kana) as shown")
             // The two kana of a yōon are half size, so the hand is as steady in proportion.
-            let wobble: CGFloat = kana.kana.count > 1 ? 0.01 : 0.025
-            #expect(matcher.evaluate(handwritten(reference, wobble: wobble), target: kana.kana).isMatch, "\(kana.kana) by hand")
+            let wobble: CGFloat = kana.count > 1 ? 0.01 : 0.025
+            #expect(matcher.evaluate(handwritten(reference, wobble: wobble), target: kana).isMatch, "\(kana) by hand")
         }
     }
 

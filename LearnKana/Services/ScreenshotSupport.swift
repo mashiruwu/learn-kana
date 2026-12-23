@@ -3,7 +3,7 @@ import Foundation
 /// App Store screenshots: sample progress and a starting scene, chosen with launch arguments.
 /// Only active in Debug builds; Release ignores every argument.
 enum ScreenshotSupport {
-    /// `-screenshotScene today|intro|trace|quiz|listen|chart|settings`
+    /// `-screenshotScene today|intro|trace|quiz|listen|chart|settings`, and `-screenshotKana こ` for intro and trace
     static var scene: String? {
         #if DEBUG
         UserDefaults.standard.string(forKey: "screenshotScene")
@@ -49,7 +49,7 @@ enum ScreenshotSupport {
         #if DEBUG
         guard let scene, launch == nil else { return }
         var rng = SeededGenerator(seed: 7)
-        let kana = KanaCatalog.character("ね")!
+        let kana = UserDefaults.standard.string(forKey: "screenshotKana").flatMap(KanaCatalog.character) ?? KanaCatalog.character("ね")!
         let steps: [SessionStep]
         switch scene {
         case "intro": steps = [.intro(kana), .recognize(kana, options: ["ne", "re", "wa", "nu"])]

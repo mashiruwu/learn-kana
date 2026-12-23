@@ -6,4 +6,4 @@ Project: https://kanjivg.tagaini.net/
 License: Creative Commons Attribution-ShareAlike 3.0 Unported
 https://creativecommons.org/licenses/by-sa/3.0/
 
-Changes: selected hiragana and katakana stroke paths were sampled into normalized points and serialized as kana-strokes.json. This derived data file is distributed under the same license. The full license accompanies the data. The application code is independent of that dataset.
+Changes: selected hiragana and katakana stroke paths were sampled into normalized points and serialized as kana-strokes-brush.json. In kana-strokes.json the same strokes were reshaped to follow the proportions of printed kana, keeping their number, order and direction. Both derived data files are distributed under the same license. The full license accompanies the data. The application code is independent of that dataset.

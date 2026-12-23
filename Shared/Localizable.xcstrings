@@ -1973,22 +1973,6 @@
         }
       }
     },
-    "Reading your writing…": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leyendo tu escritura…"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lendo sua escrita…"
-          }
-        }
-      }
-    },
     "Relaxed": {
       "localizations": {
         "es": {
